@@ -30,17 +30,19 @@
 | faultInterface | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver |
 | faultInterfaceNS | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver |
 | useResponseErrorMessage | [https://me.sap.com/notes/2223623](https://me.sap.com/notes/2223623) | Receiver |
-| convertToXML11 | [https://me.sap.com/notes/2378808](https://me.sap.com/notes/2378808)  | Sender / Receiver |
-| setIgnoredElements | [https://me.sap.com/notes/2743939](https://me.sap.com/notes/2743939)  | Sender / Receiver |
-| setIgnoreEmptyArrayValues | [https://me.sap.com/notes/2670521](https://me.sap.com/notes/2670521)  | Sender / Receiver |
-| setEscapeForwardSlashAlways | [https://me.sap.com/notes/3266051](https://me.sap.com/notes/3266051) | Sender / Receiver |
-| escapeNonXML10Symbols | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Sender / Receiver |
+| convertToXML11 | [https://me.sap.com/notes/2378808](https://me.sap.com/notes/2378808)  | Sender/Receiver |
+| setIgnoredElements | [https://me.sap.com/notes/2743939](https://me.sap.com/notes/2743939)  | Sender/Receiver |
+| setIgnoreEmptyArrayValues | [https://me.sap.com/notes/2670521](https://me.sap.com/notes/2670521)  | Sender/Receiver |
+| setEscapeForwardSlashAlways | [https://me.sap.com/notes/3266051](https://me.sap.com/notes/3266051) | Sender/Receiver |
+| escapeNonXML10Symbols | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Sender/Receiver |
 | escapeSequence | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Receiver |
-| escapeRestricted | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Sender / Receiver |
-| setRequestXIDynamicHeaders | [https://me.sap.com/notes/2403987](https://me.sap.com/notes/2403987) | Sender / Receiver |
-| includeDTDsInOutput | [https://me.sap.com/notes/3011571](https://me.sap.com/notes/3011571) | Sender / Receiver |
+| escapeRestricted | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Sender/Receiver |
+| setRequestXIDynamicHeaders | [https://me.sap.com/notes/2403987](https://me.sap.com/notes/2403987) | Sender/Receiver |
+| includeDTDsInOutput | [https://me.sap.com/notes/3011571](https://me.sap.com/notes/3011571) | Sender/Receiver |
 | usedOAuthHTTPLib | [https://me.sap.com/notes/3102383](https://me.sap.com/notes/3102383) | Receiver |
 | encodeMessageResultValue | [https://me.sap.com/notes/3271437](https://me.sap.com/notes/3271437) | Sender |
 | readXMLWithConfiguredEncoding | [https://me.sap.com/notes/3287133](https://me.sap.com/notes/3287133)  | Sender |
-| addXMLDeclaration | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender / Receiver |
-| setStandaloneNo | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender / Receiver |
+| addXMLDeclaration | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender/Receiver |
+| setStandaloneNo | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender/Receiver |
+
+
