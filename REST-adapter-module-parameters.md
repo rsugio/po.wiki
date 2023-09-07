@@ -16,7 +16,7 @@
 | trustedStore | --- | Receiver |
 | EncodeURLPath | [https://me.sap.com/notes/2966179](https://me.sap.com/notes/2966179) | Receiver |
 | enablePercentEncoding | [https://me.sap.com/notes/3035182](https://me.sap.com/notes/3035182) | Receiver |
-| http.nonProxyHosts [https://me.sap.com/notes/|]([https://me.sap.com/notes/|) 2580993 | Receiver |
+| http.nonProxyHosts | [https://me.sap.com/notes/2580993]([https://me.sap.com/notes/2580993) | Receiver |
 | httpChunkStream | [https://me.sap.com/notes/2651567](https://me.sap.com/notes/2651567) | Receiver |
 | Oauth20AutorizationServerRequestType | [https://me.sap.com/notes/2878625](https://me.sap.com/notes/2878625) | Receiver |
 | useJDKSSF | [https://me.sap.com/notes/3365589](https://me.sap.com/notes/3365589) | Receiver |
@@ -44,5 +44,3 @@
 | readXMLWithConfiguredEncoding | [https://me.sap.com/notes/3287133](https://me.sap.com/notes/3287133)  | Sender |
 | addXMLDeclaration | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender / Receiver |
 | setStandaloneNo | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender / Receiver |
-
-
