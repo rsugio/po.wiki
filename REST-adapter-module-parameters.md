@@ -1,6 +1,6 @@
 
-| Parameter | Description | Direction |
-| --- | --- | --- |
+| Parameter | Description | Direction | 
+| --- | --- | --- | 
 | addTopLevelJSONObject | [https://me.sap.com/notes/2598497](https://me.sap.com/notes/2598497) | Sender |
 | useAuthPreemptive | [https://me.sap.com/notes/2918851](https://me.sap.com/notes/2918851) | Receiver |
 | useSAPHttpLibrary | [https://me.sap.com/notes/2981647](https://me.sap.com/notes/2981647) [https://me.sap.com/notes/2483432](https://me.sap.com/notes/2483432) | Sender/Receiver |
@@ -26,9 +26,9 @@
 | ProceedRedirects | [https://me.sap.com/notes/2238546](https://me.sap.com/notes/2238546) | Receiver |
 | transferCookieOnRedirect | [https://me.sap.com/notes/2461114](https://me.sap.com/notes/2461114) | Receiver |
 | skipCustomResultConversion | [https://me.sap.com/notes/2768991](https://me.sap.com/notes/2768991) | Receiver |
-| setAppErrorOnCustomMessage | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver |
-| faultInterface | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver |
-| faultInterfaceNS | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver |
+| [setAppErrorOnCustomMessage](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver | 
+| [faultInterface](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver |
+| [faultInterfaceNS](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver |
 | useResponseErrorMessage | [https://me.sap.com/notes/2223623](https://me.sap.com/notes/2223623) | Receiver |
 | convertToXML11 | [https://me.sap.com/notes/2378808](https://me.sap.com/notes/2378808)  | Sender/Receiver |
 | setIgnoredElements | [https://me.sap.com/notes/2743939](https://me.sap.com/notes/2743939)  | Sender/Receiver |
@@ -46,3 +46,24 @@
 | setStandaloneNo | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender/Receiver |
 
 
+# setAppErrorOnCustomMessage
+
+## Symptom
+You use PI REST receiver channel with configured Custom Error handling and module property *setAppErrorOnCustomMessage* is set to *true*.
+
+You observe that the fault message mapping is not triggered and error is thrown because the normal mapping is executed.
+
+## Reason and Prerequisites
+The fault mapping is not executed,  because not all the needed fault interface information is set for the XI ApplicationError response message.
+
+## Solution
+
+When the property *setAppErrorOnCustomMessage* is with value *true*, following two module parameters has been provided for the 'rest' module to define the fault interface information:
+
+- Parameter name: *faultInterface*
+- Parameter value: name of the response fault interface for the fault mapping
+
+and
+
+- Parameter name: *faultInterfaceNS*
+- Parameter value: response fault interface namespace
