@@ -2,51 +2,52 @@ _N.B. Данные параметры адаптера доступны и ко�
 
 _N.B. Минимальная версия SP указана ниже для каждой версии NetWeaver. Отражён минимальный SP, который содержит указанную функциональность. Функциональность может быть доступна только начиная с определённого PL в рамках указанной или последующих SP. Детали применимости -- см. релевантные ноты_
 
-| Parameter | Description | Direction | NW 7.40 | NW 7.50 |
-| --- | --- | --- | --- | --- | 
-| addTopLevelJSONObject | [https://me.sap.com/notes/2598497](https://me.sap.com/notes/2598497) | Sender | ?	| ? |
-| useAuthPreemptive | [https://me.sap.com/notes/2918851](https://me.sap.com/notes/2918851) | Receiver | ?	| ? |
-| useSAPHttpLibrary | [https://me.sap.com/notes/2981647](https://me.sap.com/notes/2981647) [https://me.sap.com/notes/2483432](https://me.sap.com/notes/2483432) | Sender/Receiver | ?	| ? |
-| http2.version | [https://me.sap.com/notes/2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ?	| ? |
-| http.expectContinue | [https://me.sap.com/notes/2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ?	| ? |
-| http.enableExpectContinueOver | [https://me.sap.com/notes/3130858](https://me.sap.com/notes/3130858) | Receiver | ?	| ? |
-| traceResponse | [https://me.sap.com/notes/2310654](https://me.sap.com/notes/2310654) | Receiver | ?	| ? |
-| EncodeURL | [https://me.sap.com/notes/3355849](https://me.sap.com/notes/3355849) | Sender/Receiver | ?	| ? |
-| verifyHostname | --- | Receiver | ?	| ? |
-| validateBasicConstraints | [https://me.sap.com/notes/2295870](https://me.sap.com/notes/2295870) | Receiver | ?	| ? |
-| minSSLVersion | [https://me.sap.com/notes/2295870](https://me.sap.com/notes/2295870) | Receiver | ?	| ? |
-| maxSSLVersion | [https://me.sap.com/notes/2295870](https://me.sap.com/notes/2295870) | Receiver | ?	| ? |
-| trustedStore | --- | Receiver | ?	| ? |
-| EncodeURLPath | [https://me.sap.com/notes/2966179](https://me.sap.com/notes/2966179) | Receiver | ?	| ? |
-| enablePercentEncoding | [https://me.sap.com/notes/3035182](https://me.sap.com/notes/3035182) | Receiver | ?	| ? |
-| http.nonProxyHosts | [https://me.sap.com/notes/2580993](https://me.sap.com/notes/2580993) | Receiver | ?	| ? |
-| httpChunkStream | [https://me.sap.com/notes/2651567](https://me.sap.com/notes/2651567) | Receiver | ?	| ? |
-| Oauth20AutorizationServerRequestType | [https://me.sap.com/notes/2878625](https://me.sap.com/notes/2878625) | Receiver | ?	| ? |
-| useJDKSSF | [https://me.sap.com/notes/3365589](https://me.sap.com/notes/3365589) | Receiver | ?	| ? |
-| useUTF8CredentialsEncoding | [https://me.sap.com/notes/2620505](https://me.sap.com/notes/2620505) | Receiver | ?	| ? |
-| doNotSendDefaultPort | [https://me.sap.com/notes/2897317](https://me.sap.com/notes/2897317) | Receiver | ?	| ? |
-| overrideHttpMethod | [https://me.sap.com/notes/2498897](https://me.sap.com/notes/2498897) | Receiver | ?	| ? |
-| ProceedRedirects | [https://me.sap.com/notes/2238546](https://me.sap.com/notes/2238546) | Receiver | ?	| ? |
-| transferCookieOnRedirect | [https://me.sap.com/notes/2461114](https://me.sap.com/notes/2461114) | Receiver | ?	| ? |
-| skipCustomResultConversion | [https://me.sap.com/notes/2768991](https://me.sap.com/notes/2768991) | Receiver | ?	| ? |
-| [setAppErrorOnCustomMessage](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver |  -	| SP13 |
-| [faultInterface](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver | ?	| SP13 |
-| [faultInterfaceNS](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver | ?	| SP13 |
-| useResponseErrorMessage | [https://me.sap.com/notes/2223623](https://me.sap.com/notes/2223623) | Receiver | ?	| ? |
-| convertToXML11 | [https://me.sap.com/notes/2378808](https://me.sap.com/notes/2378808)  | Sender/Receiver | ?	| ? |
-| setIgnoredElements | [https://me.sap.com/notes/2743939](https://me.sap.com/notes/2743939)  | Sender/Receiver | ?	| ? |
-| setIgnoreEmptyArrayValues | [https://me.sap.com/notes/2670521](https://me.sap.com/notes/2670521)  | Sender/Receiver | ?	| ? |
-| setEscapeForwardSlashAlways | [https://me.sap.com/notes/3266051](https://me.sap.com/notes/3266051) | Sender/Receiver | ?	| ? |
-| escapeNonXML10Symbols | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Sender/Receiver | ?	| ? |
-| escapeSequence | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Receiver | ?	| ? |
-| escapeRestricted | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Sender/Receiver | ?	| ? |
-| setRequestXIDynamicHeaders | [https://me.sap.com/notes/2403987](https://me.sap.com/notes/2403987) | Sender/Receiver | ?	| ? |
-| includeDTDsInOutput | [https://me.sap.com/notes/3011571](https://me.sap.com/notes/3011571) | Sender/Receiver | ?	| ? |
-| usedOAuthHTTPLib | [https://me.sap.com/notes/3102383](https://me.sap.com/notes/3102383) | Receiver | ?	| ? |
-| encodeMessageResultValue | [https://me.sap.com/notes/3271437](https://me.sap.com/notes/3271437) | Sender | ?	| ? |
-| readXMLWithConfiguredEncoding | [https://me.sap.com/notes/3287133](https://me.sap.com/notes/3287133)  | Sender | ?	| ? |
-| addXMLDeclaration | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ?	| ? |
-| setStandaloneNo | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ?	| ? |
+| Parameter | Description | Direction | NW 7.31 | NW 7.40 | NW 7.50 |
+| --- | --- | --- | --- | --- | --- | 
+| [addTopLevelJSONObject](#note-2598497) | [https://me.sap.com/notes/2598497](https://me.sap.com/notes/2598497) | Sender | SP022 | SP017	| SP008 |
+| useAuthPreemptive | [https://me.sap.com/notes/2918851](https://me.sap.com/notes/2918851) | Receiver | ? | ?	| ? |
+| [useSAPHttpLibrary](#http2) | [https://me.sap.com/notes/2981647](https://me.sap.com/notes/2981647) [https://me.sap.com/notes/2483432](https://me.sap.com/notes/2483432) | Sender/Receiver | ※ | ※	| SP020 |
+| [http2.version](#http2) | [https://me.sap.com/notes/2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
+| [http.expectContinue](#http2) | [https://me.sap.com/notes/2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
+| http.enableExpectContinueOver | [https://me.sap.com/notes/3130858](https://me.sap.com/notes/3130858) | Receiver | ? | ?	| ? |
+| traceResponse | [https://me.sap.com/notes/2310654](https://me.sap.com/notes/2310654) | Receiver | ? | ?	| ? |
+| EncodeURL | [https://me.sap.com/notes/3355849](https://me.sap.com/notes/3355849) | Sender/Receiver | ? | ?	| ? |
+| verifyHostname | --- | Receiver | ? | ?	| ? |
+| [validateBasicConstraints](#tls-12) | [https://me.sap.com/notes/2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
+| [minSSLVersion](#tls-12) | [https://me.sap.com/notes/2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
+| [maxSSLVersion](#tls-12) | [https://me.sap.com/notes/2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
+| trustedStore | --- | Receiver | ? | ?	| ? |
+| EncodeURLPath | [https://me.sap.com/notes/2966179](https://me.sap.com/notes/2966179) | Receiver | ? | ?	| ? |
+| enablePercentEncoding | [https://me.sap.com/notes/3035182](https://me.sap.com/notes/3035182) | Receiver | ? | ?	| ? |
+| http.nonProxyHosts | [https://me.sap.com/notes/2580993](https://me.sap.com/notes/2580993) | Receiver | ? | ?	| ? |
+| httpChunkStream | [https://me.sap.com/notes/2651567](https://me.sap.com/notes/2651567) | Receiver | ? | ?	| ? |
+| [Oauth20AutorizationServerRequestType](#oauth20autorizationserverrequesttype) | [https://me.sap.com/notes/2878625](https://me.sap.com/notes/2878625) | Receiver | ※ | ※	| SP013 |
+| useJDKSSF | [https://me.sap.com/notes/3365589](https://me.sap.com/notes/3365589) | Receiver | ? | ?	| ? |
+| useUTF8CredentialsEncoding | [https://me.sap.com/notes/2620505](https://me.sap.com/notes/2620505) | Receiver | ? | ?	| ? |
+| [doNotSendDefaultPort](#donotsenddefaultport) | [https://me.sap.com/notes/2897317](https://me.sap.com/notes/2897317) | Receiver | ※ | ※	| SP009 |
+| overrideHttpMethod | [https://me.sap.com/notes/2498897](https://me.sap.com/notes/2498897) | Receiver | ? | ?	| ? |
+| ProceedRedirects | [https://me.sap.com/notes/2238546](https://me.sap.com/notes/2238546) | Receiver | ? | ?	| ? |
+| transferCookieOnRedirect | [https://me.sap.com/notes/2461114](https://me.sap.com/notes/2461114) | Receiver | ? | ?	| ? |
+| [skipCustomResultConversion](#skipcustomresultconversion) | [https://me.sap.com/notes/2768991](https://me.sap.com/notes/2768991) | Receiver | SP009 | SP014	| SP009 |
+| [mergeHTTPResultWithoutWrapper](#skipcustomresultconversion) | [https://me.sap.com/notes/2768991](https://me.sap.com/notes/2768991) | Receiver | SP009 | SP014	| SP009 |
+| [setAppErrorOnCustomMessage](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver | ※ |  ※	| SP013 |
+| [faultInterface](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver | ※ | ※	| SP013 |
+| [faultInterfaceNS](#setapperroroncustommessage) | [https://me.sap.com/notes/2913362](https://me.sap.com/notes/2913362) | Receiver | ※ | ※	| SP013 |
+| useResponseErrorMessage | [https://me.sap.com/notes/2223623](https://me.sap.com/notes/2223623) | Receiver | ? | ?	| ? |
+| convertToXML11 | [https://me.sap.com/notes/2378808](https://me.sap.com/notes/2378808)  | Sender/Receiver | ? | ?	| ? |
+| setIgnoredElements | [https://me.sap.com/notes/2743939](https://me.sap.com/notes/2743939)  | Sender/Receiver | ? | ?	| ? |
+| setIgnoreEmptyArrayValues | [https://me.sap.com/notes/2670521](https://me.sap.com/notes/2670521)  | Sender/Receiver | ? | ?	| ? |
+| setEscapeForwardSlashAlways | [https://me.sap.com/notes/3266051](https://me.sap.com/notes/3266051) | Sender/Receiver | ? | ?	| ? |
+| [escapeNonXML10Symbols](#xml-11) | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Sender/Receiver | SP016 | SP011	| SP006 |
+| [escapeSequence](#xml-11) | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Receiver | SP016 | SP011	| SP006 |
+| [escapeRestricted](#xml-11) | [https://me.sap.com/notes/2419064](https://me.sap.com/notes/2419064) | Sender/Receiver | SP016 | SP011	| SP006 |
+| [setRequestXIDynamicHeaders](#setrequestxidynamicheaders) | [https://me.sap.com/notes/2403987](https://me.sap.com/notes/2403987) | Sender/Receiver | SP017 | SP012	| SP004 |
+| includeDTDsInOutput | [https://me.sap.com/notes/3011571](https://me.sap.com/notes/3011571) | Sender/Receiver | ? | ?	| ? |
+| usedOAuthHTTPLib | [https://me.sap.com/notes/3102383](https://me.sap.com/notes/3102383) | Receiver | ? | ?	| ? |
+| encodeMessageResultValue | [https://me.sap.com/notes/3271437](https://me.sap.com/notes/3271437) | Sender | ? | ?	| ? |
+| readXMLWithConfiguredEncoding | [https://me.sap.com/notes/3287133](https://me.sap.com/notes/3287133)  | Sender | ? | ?	| ? |
+| addXMLDeclaration | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ? | ?	| ? |
+| setStandaloneNo | [https://me.sap.com/notes/3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ? | ?	| ? |
 
 
 # setAppErrorOnCustomMessage
@@ -71,3 +72,237 @@ and
 - Parameter name: *faultInterfaceNS*
 - Parameter value: response fault interface namespace
 
+# HTTP/2
+
+## Symptom
+You are using REST receiver channel and want to invoke HTTP/2 enabled endpoints.
+
+
+## Reason and Prerequisites
+Currently supported by REST adapter HTTP Clients (SAP HttpClient and Apache HTTP Client 4.x) do not support HTTP/2.
+
+## Solution
+
+From NetWeaver 7.50 SP20,  REST adapter has updated the Apache HTTP Client to version 5.0.2,  which supports HTTP/2. 
+To enable the HTTP/2 support in REST adapter, add the following module parameter for the module with key 'rest':
+
+- Parameter name: *useSAPHttpLibrary*
+- Parameter value: *apache_http2*
+
+Save and activate the changes.
+
+Some implementations that support both HTTP/1.x and HTTP/2, may require forcing use of HTTP/2.
+You can configure this if you add the following module parameter for the module with key 'rest':
+
+- Parameter name: *http2.version*
+- Parameter value: *force*
+
+Save and activate the changes.
+
+If you want to use the Expect HTTP request header, you should enable it (for any HTTP Client and HTTP version).
+To enable this header, add the following module parameter for the module with key 'rest':
+
+- Parameter name: *http.expectContinue*
+- Parameter value: *true*
+
+Save and activate the changes.
+
+# TLS 1.2
+
+## Symptom
+
+Currently the support for TLSv1.2 for REST adapter is enabled only in SAP NetWeaver 7.50 with JVM 1.8 which supports TLSv1.2 by default.
+The lower NetWeaver releases are working JVM 1.6 which supports maximum TLSv1.1.
+
+## Reason and Prerequisites
+
+The recommended SSL implementation in SAP NetWeaver is based on IAIK library which has introduced TLSv1.2 support with SAP Note 2284059.
+In order REST adapter to support TLSv1.2 for lower NetWeaver versions, with SAP Note 2229837 the JVM SSL implementation has been replaced with IAIK SSL implementation.
+Due to configuration and infrastructure restrictions IAIK SSL implementation in REST adapter is ignoring TLSv1.2 configuration even if configured and supported by the SSL provider.
+
+## Solution
+This SAP Note introduces program correction that allows REST adapter to configure and use TLSv1.2.
+By default if no configurations are made,  REST adapter relies on the default IAIK SSL settings, meaning that it will try to perform handshake using maximum supported by him version.
+You can configure following module parameters to control underlying SSL  provider:
+
+1. Configuration of the min/max supported SSL/TLS version -  both parameters should be defined in order configuration to take effect:
+
+- Parameter Name: *maxSSLVersion*
+- Parameter Value: *one of following values*
+
+- Parameter Name: *minSSLVersion*
+- Parameter Value: *one of following values*
+
+Available values:
+- SSL30
+- TLS10
+- TLS11
+- TLS12
+
+2. Checks for the CA flag of the intermediate and root certificates when required:
+
+- Parameter Name: *validateBasicConstraints*
+- Parameter Value: *true* or *false* (default: *false*)
+
+# XML 1.1
+
+## Symptom
+You use PI  and have REST sender or receiver channel that has configured conversion of the  request/response message from JSON to XML.
+When the JSON document contains illegal XML 1.0 symbols then you observe errors like:
+*java.lang.RuntimeException: com.ctc.wstx.exc.WstxIOException: Invalid white space character (0xxxxx) in text to output (in xml 1.1, could output as a character entity)*
+
+
+## Reason and Prerequisites
+The reson for the upper error is that the JSON document contains symbols that are not allowed by XML 1.0  specification (https://www.w3.org/TR/xml/#charsets).
+With SAP Note 2378808 is introduced an ability for REST adapter to convert XML1.0 to XML 1.1 documents,  but it may turn out that later mapping programs may fail due to limitation of the PI Mapping Runtime to work with XML 1.1 documents.
+
+## Solution
+With this SAP Note a new ability of the REST adapter to escape non-XML 1.0 symbols from the JSON payload has been introduced.
+To activate the escape of non-XML 1.0 symbols from payload you can specify the following parameters of the 'rest'/'sap' modules in the module configuration tab of the REST channel:
+
+Activate the escape of the non-XML 1.0 symbols from JSON payload:
+
+- Parameter name: *escapeNonXML10Symbols*
+- Parameter value: *true* or *false* (default is *false*)
+
+Specify the character used to escape the non-XML 1.0 symbols:
+
+- Parameter name: *escapeSequence*
+- Parameter value: any allowed XML 1.1 character sequence (default value is empty string "")
+
+Specify if the REST adapter should escape restricted symbols (as defined in https://www.w3.org/TR/xml/#charsets)
+
+- Parameter name: *escapeRestricted*
+- Parameter value: *true* or *false* (default is *false*)
+
+
+# Note 2598497
+
+## Symptom
+You use REST Poller channel with inbound data type JSON and enabled options for Message Split. You receive a JSON response message, which starts with top level array like:
+
+example:
+
+	[
+	   {
+	      "object1": "value1",
+	      "arrayObject": [{"innerObject1":"innerValue1"}]
+	   },
+	   {
+	      "object2": "value2",
+	      "arrayObject": [{"innerObject2":"innerValue2"}]
+	   }
+	]
+
+As a result, you may observe the following error:
+
+*Fatal error while processing inbound message. com.sap.aii.adapter.rest.ejb.parse.InvalidJSonContent: Invalid JSON message content used; Message: "A JSONObject text must begin with '{' at character 1 of [{....*
+
+
+## Reason and Prerequisites
+By design the REST Poller channel expects a top-level JSON Object for the option 'Message Split' and cannot handle message with top-level JSON Array.
+
+## Solution
+With this SAP Note new module property is introduced. It allows you to wrap the inbound JSON message with JSON Object, which name you have specified.
+You can configure the following module parameter:
+
+
+- Parameter Name: *addTopLevelJSONObject*
+- Parameter Value: *name*
+
+Note that the name you specify as a value will be used for name of the top-level JSON Object (ex. {"name": original JSON message})
+The JSONPath expression you have configured in "Array Containing Messages" field should contain the new top-level array name.
+Valid JSONPath expressions for the above example are:
+
+1) Split by top-level array: *$.name* or *name* (both configuration are correct)
+
+result message1:
+
+	{
+	   "object1": "value1",
+	   "arrayObject": [{"innerObject1":"innerValue1"}]
+	}
+
+result message2:
+
+	{
+	   "object2": "value2",
+	   "arrayObject": [{"innerObject2":"innerValue2"}]
+	}
+
+2) Split by inner array: *$.name[0].arrayObject* or  *name[0].arrayObject* (both configuration are correct)
+
+result message1:
+
+	{"innerObject1":"innerValue1"}
+
+# Oauth20AutorizationServerRequestType
+
+## Symptom
+You are using REST receiver channel and have configured OAuth 2.0 Resource Owner Password Credentials Grant flow. Your partner server does not support Authorization Basic HTTP Header and there is no configuration which to exclude this header.
+
+
+## Reason and Prerequisites
+As per specification: The authorization server MUST support the HTTP Basic authentication scheme for authenticating clients that were issued a client password.
+
+## Solution
+With this SAP Note a new module parameter is defined to the REST receiver channel that allows you to specify how the user authentication is requested from the partner authorization server:
+
+- Parameter name: *Oauth20AutorizationServerRequestType*
+- Parameter value: *header* or *query* or *none* (default: *header*)
+
+Use the default value *header* and the fields Authorization Server Username and Authorization Server Password will be used for creation Basic Authorization HTTP Header.
+
+Use value *query* and the fields Authorization Server Username and Authorization Server Password will be used for client_id and client_secret in the OAuth query string. Do not use field Resource Owner Client ID. This will cause to have the client_id twice in the query string.
+
+Use value *none* and the fields Authorization Server Username and Authorization Server Password will be ignored and no Basic Authorization HTTP Header will be sent.
+
+# doNotSendDefaultPort
+
+## Symptom
+You are using PI REST receiver channel and you connect to the partner server using SSL via proxy.
+You observe that after applying SAP Note 2686163 the partner server reject some of the requests.
+
+## Reason and Prerequisites
+The reason for this behavior is that with SAP Note 2686163, the partner server port is always added to the HTTP Host header even if the port s the default for the used URI scheme (for example port 80 for HTTP and 443 for HTTPS).
+
+## Solution
+With this SAP Note a new module parameter has been introduced that allows the default schema port to not be added to the HTTP Host header.
+To enable this feature, open Modules tab of the REST receiver channel, and add following module parameter:
+
+- Parameter Name: *doNotSendDefaultPort*
+- Parameter Value: *true* or *false* (default is *false* - the port will be added to the Host header)
+
+# skipCustomResultConversion
+## Symptom
+You use PI REST receiver channel and have configured conversion of the JSON result and custom error handler that uses the response HTTP result.
+After you have applied SAP Note 2420418 you observe that when the custom error handling is triggered, the generated response message might be not always correct and might lead later to problems during mapping.
+
+
+## Reason and Prerequisites
+With SAP Note 2420418 the HTTP result is converted using the configuration for the regular JSON response message and later merged with the custom error message. This may lead, for example, to following problems:
+
+- Missing data from the HTTP response - if the HTTP result JSON message is in format like {"xxx1":"yyy1", "xxx2", "yyy2", ....}. Then the result XML message contains only the first element of the JSON message that is, <xxx1>yyy1</xxx1>
+- If there is a wrapper XML element configured in the JSON  conversion section, the generated HTTP result message is wrapped with this XML  element and embedded into the custom error message. This might not be the expected format and may lead later to mapping errors.
+
+## Solution
+With this SAP Note two new module parameters that allow more stricter control are introduced.
+
+Option to skip result conversion even there is such defined for the regular response messages:
+
+- Parameter Name: *skipCustomResultConversion*
+- Parameter Value: *true* or *false* (default: *false*)
+
+Option to merge the converted XML HTTP result message without the wrapping element  if such is defined for the JSON  conversion:
+- Parameter Name: mergeHTTPResultWithoutWrapper
+- Parameter Value: *true* or *false* (default: *false*)
+
+# setRequestXIDynamicHeaders
+## Symptom
+You have a synchronous scenario and use REST Sender to REST Receiver channels with defined custom dynamic headers in the request message. In some specific customers scenarios you have to add the custom headers of the request message as XI Dynamic Configuration headers of the response message. After you have applied SAP Note 2179229, you observe that only HTTP response headers are added to the XI response message as XI Dynamic Configuration headers and the request custom headers are missing.
+
+## Reason and Prerequisites
+The upper error is side-effect from SAP Note 2179229.
+
+## Solution
+With this SAP Note a new property *setRequestXIDynamicHeaders* is introduced in the REST Receiver channel. It is a property of the 'rest' module and you have to set it to *true* in case there are custom headers of the request message required to be set as XI dynamic headers of the response message. Default value is *false*.
