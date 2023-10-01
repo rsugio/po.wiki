@@ -5,24 +5,24 @@ _N.B. Минимальная версия SP указана ниже для ка
 | Parameter | Description | Direction | NW 7.31 | NW 7.40 | NW 7.50 |
 | --- | --- | --- | --- | --- | --- | 
 | [addTopLevelJSONObject](#note-2598497) | [2598497](https://me.sap.com/notes/2598497) | Sender | SP022 | SP017	| SP008 |
-| useAuthPreemptive | [2918851](https://me.sap.com/notes/2918851) | Receiver | ? | ?	| ? |
+| [useAuthPreemptive](#note-2918851) | [2918851](https://me.sap.com/notes/2918851) | Receiver | ※ | ※	| SP013 |
 | [useSAPHttpLibrary](#http2) | [2981647](https://me.sap.com/notes/2981647), [2483432](https://me.sap.com/notes/2483432) | Sender/Receiver | ※ | ※	| SP020 |
 | [http2.version](#http2) | [2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
 | [http.expectContinue](#http2) | [2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
-| http.enableExpectContinueOver | [3130858](https://me.sap.com/notes/3130858) | Receiver | ? | ?	| ? |
+| [http.enableExpectContinueOver](#note-3130858) | [3130858](https://me.sap.com/notes/3130858) | Receiver | ※ | ※	| SP022 |
 | traceResponse | [2310654](https://me.sap.com/notes/2310654) | Receiver | ? | ?	| ? |
 | EncodeURL | [3355849](https://me.sap.com/notes/3355849) | Sender/Receiver | ? | ?	| ? |
-| verifyHostname | --- | Receiver | ? | ?	| ? |
+| verifyHostname | --- | Receiver | ※ | ※	| ? |
 | [validateBasicConstraints](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
 | [minSSLVersion](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
 | [maxSSLVersion](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
-| trustedStore | --- | Receiver | ? | ?	| ? |
+| trustedStore | [3365589](https://me.sap.com/notes/3365589/E) | Receiver | ? | ?	| ? |
 | EncodeURLPath | [2966179](https://me.sap.com/notes/2966179) | Receiver | ? | ?	| ? |
 | enablePercentEncoding | [3035182](https://me.sap.com/notes/3035182) | Receiver | ? | ?	| ? |
 | http.nonProxyHosts | [2580993](https://me.sap.com/notes/2580993) | Receiver | ? | ?	| ? |
 | httpChunkStream | [2651567](https://me.sap.com/notes/2651567) | Receiver | ? | ?	| ? |
 | [Oauth20AutorizationServerRequestType](#oauth20autorizationserverrequesttype) | [2878625](https://me.sap.com/notes/2878625) | Receiver | ※ | ※	| SP013 |
-| useJDKSSF | [3365589](https://me.sap.com/notes/3365589) | Receiver | ? | ?	| ? |
+| [useJDKSSF](#note-2229837) | [2229837](https://me.sap.com/notes/2229837) | Receiver | SP014 | SP012	| SP002 |
 | useUTF8CredentialsEncoding | [2620505](https://me.sap.com/notes/2620505) | Receiver | ? | ?	| ? |
 | [doNotSendDefaultPort](#donotsenddefaultport) | [2897317](https://me.sap.com/notes/2897317) | Receiver | ※ | ※	| SP009 |
 | overrideHttpMethod | [2498897](https://me.sap.com/notes/2498897) | Receiver | ? | ?	| ? |
@@ -44,10 +44,10 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [setRequestXIDynamicHeaders](#setrequestxidynamicheaders) | [2403987](https://me.sap.com/notes/2403987) | Sender/Receiver | SP017 | SP012	| SP004 |
 | includeDTDsInOutput | [3011571](https://me.sap.com/notes/3011571) | Sender/Receiver | ? | ?	| ? |
 | usedOAuthHTTPLib | [3102383](https://me.sap.com/notes/3102383) | Receiver | ? | ?	| ? |
-| encodeMessageResultValue | [3271437](https://me.sap.com/notes/3271437) | Sender | ? | ?	| ? |
+| [encodeMessageResultValue](#note-3271437)  | [3271437](https://me.sap.com/notes/3271437) | Sender | ※ | ※	| SP022 |
 | readXMLWithConfiguredEncoding | [3287133](https://me.sap.com/notes/3287133)  | Sender | ? | ?	| ? |
-| addXMLDeclaration | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ? | ?	| ? |
-| setStandaloneNo | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ? | ?	| ? |
+| [addXMLDeclaration](#note-3063543) | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ※ | ※	| SP016 |
+| [setStandaloneNo](#note-3063543) | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ※ | ※	| SP016 |
 
 
 # setAppErrorOnCustomMessage
@@ -306,3 +306,89 @@ The upper error is side-effect from SAP Note 2179229.
 
 ## Solution
 With this SAP Note a new property *setRequestXIDynamicHeaders* is introduced in the REST Receiver channel. It is a property of the 'rest' module and you have to set it to *true* in case there are custom headers of the request message required to be set as XI dynamic headers of the response message. Default value is *false*.
+
+# Note 2918851
+## Symptom
+You would like to be able to configure preemptive authentication for your REST Adater scenarios.
+
+## Reason and Prerequisites
+In general, preemptive authentication means that the server expects that the authorization credentials will be sent without providing the Unauthorized response. This reduces the load on network and the server itself. You can configure your requests to use or omit the preemptive authentication.
+
+## Solution
+With this SAP Note a new module parameter for REST adapter bean module is implemented, which allows the REST adapter to enable or disable preemptive authentication:
+
+Parameter name: _useAuthPreemptive_
+
+Parameter value: _true_ \ _false_ (default: _false_)
+
+
+# Note 3130858 
+## Symptom
+You are using PI with configured REST Receiver channel. You observe that when enable _http.expectContinue_ there is no way to omit the Expect Continue header for smaller messages.
+
+
+## Reason and Prerequisites
+Current implementation of the REST Adapter does not have configuration for specifying the message size over which should add the Expect Continue header.
+
+## Solution
+With this SAP Note a new module parameter is introduced for REST Receiver channel. This parameter allows you to specify a message request size over which the header Expect Continue is sent.
+
+Parameter name: _http.enableExpectContinueOver_
+
+Parameter value: number of bytes (default is _0_)
+
+When using this parameter there is no need to enable _http.expectContinue_ separately.
+
+# Note 2229837 
+## Symptom
+You use Process Integration (PI) and you configure a REST receiver channel, which sends HTTPS request to partner server.
+
+## Reason and Prerequisites
+The current implementation of the REST receiver channel uses SSL/TLS implementation from JDK to establish outgoing secure connection. This does not conform with SAP recommendations to use IAIK as default SSL implementation.
+
+## Solution
+With this SAP Note the REST receiver chanel is enabled to use IAIK SSL implementation with the following module property of the 'rest' adapter module:
+
+- Property Name: _useJDKSSF_
+- Property Value: _true_ \ _false_ (default: _false_)
+
+If this property is set to _true_, then the old implementation based on JDK SSL is used. Otherwise, the new implementation based on IAIK SSL is used.
+
+
+# Note 3063543  
+## Symptom
+You are using REST Sender channel configured request messages in XML format. You notice that an XML prolog such as \<?xml version="1.0" encoding="UTF-8" standalone="yes"?> is added to the request payload by default.
+
+
+## Reason and Prerequisites
+This SAP Note corrects Side Effects from SAP Note 3006086 and SAP Note 3027046.
+
+## Solution
+With this SAP Note, the adding of the XML prolog to the request payload becomes optional with the default being that no prolog is added.
+
+To add the XML declaration to both the request and response XML messages, you can specify the following parameters of the 'rest' module in the module configuration tab of the REST Sender channel:
+
+- Parameter name: _addXMLDeclaration_
+- Parameter value: _true_ (default is _false_)
+
+Additionally, if the prolog is added, the standalone segment of set to "yes" by default.
+To modify the value of standalone="yes" to standalone="no" for both the request and response XML messages, you can specify the following parameters of the 'rest' module in the module configuration tab of the REST Sender channel:
+
+- Parameter name: _setStandaloneNo_
+- Parameter value: _true_ (default is _false_)
+
+# Note 3271437 
+## Symptom
+You are using SAP Process Orchestration and REST Sender adapter. You configured Error Handling for the adapter and you used {message_result} for the response.
+
+You observe that if {message_result} contains characters not valid for JSON (e.g. blank space) they are returned with the response as they are. If the response is configured and expected to be in a particular format (e.g. JSON) that causes invalid format of the response.
+
+## Reason and Prerequisites
+Program error
+
+## Solution
+
+With this change there is a new REST Sender adapter module parameter provided. Applying the configuration below with return {message_result} URL encoded and because of that it will be a valid content if JSON response format is expected.
+
+- Parameter: _encodeMessageResultValue_
+- Value: _true_
