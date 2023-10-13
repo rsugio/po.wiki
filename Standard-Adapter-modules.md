@@ -29,10 +29,10 @@
 | AF_Modules/WaitResponseBean | ? | ✔️ | - | ? | ? |
 | AF_Modules/XIHeaderValidationBean | ? | ✔️ | - | ? | ? |
 | AF_Modules/XMLAnonymizerBean | ? | ✔️ | - | ? | ? |
-| PGPDecryption | ? | ✔️ | - | [see below](#PGP) | [see below](#PGP) |
-| PGPEncryption | ? | ✔️ | - | [see below](#PGP) | [see below](#PGP) |
-| localejbs/PGPDecryption | ? | ✔️ | - | [see below](#PGP) | [see below](#PGP) |
-| localejbs/PGPEncryption | ? | ✔️ | - | [see below](#PGP) | [see below](#PGP) |
+| PGPDecryption | Apply PGP decryption and validation | ✔️ | - | [see below](#PGP) | [see below](#PGP) |
+| PGPEncryption | Apply PGP encryption | ✔️ | - | [see below](#PGP) | [see below](#PGP) |
+| localejbs/PGPDecryption | Apply PGP decryption and validation | - | ✔️ | [see below](#PGP) | [see below](#PGP) |
+| localejbs/PGPEncryption | Apply PGP encryption | - | ✔️ | [see below](#PGP) | [see below](#PGP) |
 
 
 # PGP
