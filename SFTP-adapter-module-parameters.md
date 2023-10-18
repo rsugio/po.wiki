@@ -6,47 +6,47 @@ _N.B. Минимальная версия SP указана ниже для ка
 
 Описанные ниже параметры ведутся через табличную настройку, скрытую за опцией *Advanced Mode*.
 
-| Parameter | Default | Note | Direction | PIB2BSFTP 1.0 |
-| --- | --- | --- | --- | --- | 
-| [addDefaultFileExtension](#note-2666925) | false | [2666925](https://me.sap.com/notes/2666925/E) | Sender | SP000 |
-| [add.default.file.extension](#note-2666925) | false | [2666925](https://me.sap.com/notes/2666925/E) | Sender | SP003 |
-| [skipRemoteDirCheck](#skipremotedircheck) | false | [1737547](https://me.sap.com/notes/1737547/E) | Receiver | SP000 |
-| [receiveBufferSize](#note-1738500) | 65535 | [1738500](https://me.sap.com/notes/1738500/E) | Sender | SP000 |
-| oscomamnd.trace | false | ? | ? | ? |
-| [duplicateCheckPersist](#duplicatecheckpersist) | 20160 | [1744700](https://me.sap.com/notes/1744700/E) | Sender | SP000 |
-| usePathForLs | false | ? | ? | ? |
-| [ignore.error.cd](#note-1859563) | false | [1859563](https://me.sap.com/notes/1859563/E) | Sender/Receiver | SP001 |
-| [ignore.error.ls](#note-1859563) | false | [1859563](https://me.sap.com/notes/1859563/E) | Sender/Receiver| SP001 |
-| [ignore.error.pwd](#note-1859563) | false | [1859563](https://me.sap.com/notes/1859563/E) | Sender/Receiver | SP001 |
-| [file.encoding](#note-1906648) | UTF-8 | [1906648](https://me.sap.com/notes/1906648/E) | Sender/Receiver | SP001 |
-| retain.attachment.name | false | ? | ? | ? |
-| [connection.mode.permanent](#note-2069078) | false | [2069078](https://me.sap.com/notes/2069078/E) | Receiver | SP003 |
-| [auth.method.privatekey](#note-2028233) | false | [2028233](https://me.sap.com/notes/2028233/E) | Sender/Receiver | SP002 |
-| [privatekey.view](#note-2028233) | (null) | [2028233](https://me.sap.com/notes/2028233/E) | Sender/Receiver | SP002 |
-| [privatekey.entry](#note-2028233) | (null) | [2028233](https://me.sap.com/notes/2028233/E) | Sender/Receiver | SP002 |
-| [temp.file.name](#note-2374607) | (null) | [2374607](https://me.sap.com/notes/2374607/E) | Receiver | SP003 |
-| [temp.file.msgid](#note-2374607) | false | [2374607](https://me.sap.com/notes/2374607/E) | Receiver | SP003 |
-| [temp.file.timestamp](#note-2374607) | false | [2374607](https://me.sap.com/notes/2374607/E) | Receiver | SP003 |
-| temp.asma | false | ? | ? | ? |
-| skip.path.separator | false | ? | ? | ? |
-| skip.directory.check | false | ? | ? | ? |
-| bulkrequest.count | 16 | [2228483](https://me.sap.com/notes/2228483/E) [2251462](https://me.sap.com/notes/2251462/E) | Sender | SP000 |
-| check.resource.int | false | ? | ? | ? |
-| removeProcessedFiles | false | ? | ? | ? |
-| [targetFileValidationTimeout](#note-2435101) | 300000 | [2435101](https://me.sap.com/notes/2435101/E) | Receiver | SP004 |
-| enableXMLParserSecurity | true | ? | ? | ? |
-| [encodingFormat](#note-2544233) | UTF-8 | [2544233](https://me.sap.com/notes/2544233/E) | Sender | SP004 |
-| [changeFileEncoding](#note-2544233) | false | --- | Sender | SP004 |
-| [enableZlibCompression](#enablezlibcompression) | false | [2638660](https://me.sap.com/notes/2638660/E) | Sender/Receiver | SP004 |
-| [customPreferredAuthentication](#note-2655648) | gssapi-with-mic,publickey,keyboard-interactive,password | [2655648](https://me.sap.com/notes/2655648/E) | Sender/Receiver | SP005 |
-| enableFCCImprovised | false | ? | ? | ? |
-| [encodingScheme](#note-2719363) | UTF-8 | [2719363](https://me.sap.com/notes/2719363/E) | Receiver | SP005 |
-| attachmentName.overwrite | false | ? | ? | ? |
-| retain.unzip.name | false | ? | ? | ? |
-| checkChunkInterrupted | false | ? | ? | ? |
-| triggerFileOption | false | ? | ? | ? |
-| [maxFilesPerPolling](#note-3091399) | -1 | [3091399](https://me.sap.com/notes/3091399/E) | Sender | SAP_XIAF 7.50 SP023 |
-| [archiveXMLContent](#note-3199519) | false | [3199519](https://me.sap.com/notes/3199519/E) | Sender | SP005 + SAP_XIAF 7.50 SP022 |
+| Parameter | Default | Note | Direction | PIB2BSFTP 1.0 | NWA 7.50 |
+| --- | --- | --- | --- | --- | --- |
+| [addDefaultFileExtension](#note-2666925) | false | [2666925](https://me.sap.com/notes/2666925/E) | Sender | SP000 | SP022 |
+| [add.default.file.extension](#note-2666925) | false | [2666925](https://me.sap.com/notes/2666925/E) | Sender | SP003 | SP022 |
+| [skipRemoteDirCheck](#skipremotedircheck) | false | [1737547](https://me.sap.com/notes/1737547/E) | Receiver | SP000 | SP022 |
+| [receiveBufferSize](#note-1738500) | 65535 | [1738500](https://me.sap.com/notes/1738500/E) | Sender | SP000 | SP022 |
+| oscomamnd.trace | false | ? | ? | ? | SP022 |
+| [duplicateCheckPersist](#duplicatecheckpersist) | 20160 | [1744700](https://me.sap.com/notes/1744700/E) | Sender | SP000 | SP022 |
+| [usePathForLs](#1850220) | false | [1850220](https://me.sap.com/notes/1850220/E)  | Sender | SP001 | SP022 |
+| [ignore.error.cd](#note-1859563) | false | [1859563](https://me.sap.com/notes/1859563/E) | Sender/Receiver | SP001 | SP022 |
+| [ignore.error.ls](#note-1859563) | false | [1859563](https://me.sap.com/notes/1859563/E) | Sender/Receiver| SP001 | SP022 |
+| [ignore.error.pwd](#note-1859563) | false | [1859563](https://me.sap.com/notes/1859563/E) | Sender/Receiver | SP001 | SP022 |
+| [file.encoding](#note-1906648) | UTF-8 | [1906648](https://me.sap.com/notes/1906648/E) | Sender/Receiver | SP001 | SP022 |
+| [retain.attachment.name](#2735578) | false | [2735578](https://me.sap.com/notes/2735578/E) | Sender | SP000 | SP022 |
+| [connection.mode.permanent](#note-2069078) | false | [2069078](https://me.sap.com/notes/2069078/E) | Receiver | SP003 | SP022 |
+| [auth.method.privatekey](#note-2028233) | false | [2028233](https://me.sap.com/notes/2028233/E) | Sender/Receiver | SP002 | SP022 |
+| [privatekey.view](#note-2028233) | (null) | [2028233](https://me.sap.com/notes/2028233/E) | Sender/Receiver | SP002 | SP022 |
+| [privatekey.entry](#note-2028233) | (null) | [2028233](https://me.sap.com/notes/2028233/E) | Sender/Receiver | SP002 | SP022 |
+| [temp.file.name](#note-2374607) | (null) | [2374607](https://me.sap.com/notes/2374607/E) | Receiver | SP003 | SP022 |
+| [temp.file.msgid](#note-2374607) | false | [2374607](https://me.sap.com/notes/2374607/E) | Receiver | SP003 | SP022 |
+| [temp.file.timestamp](#note-2374607) | false | [2374607](https://me.sap.com/notes/2374607/E) | Receiver | SP003 | SP022 |
+| [temp.asma](#2770607) | false | [2770607](https://me.sap.com/notes/2770607/E) | Receiver | SP005 | SP022 |
+| [skip.path.separator](#2130389) | false | [2130389](https://me.sap.com/notes/2130389/E) | Receiver | SP003 | SP022 |
+| [skip.directory.check](#2238416) | false | [2238416](https://me.sap.com/notes/2238416/E) | Sender | SP000 | SP022 |
+| bulkrequest.count | 16 | [2228483](https://me.sap.com/notes/2228483/E) [2251462](https://me.sap.com/notes/2251462/E) | Sender | SP000 | SP022 |
+| [check.resource.int](#2401292) | false | [2401292](https://me.sap.com/notes/2401292/E) | Receiver | SP004 | SP022 |
+| [removeProcessedFiles] | false | [2424450](https://me.sap.com/notes/2424450/E) | Sender | SP004 | SP022 |
+| [targetFileValidationTimeout](#note-2435101) | 300000 | [2435101](https://me.sap.com/notes/2435101/E) | Receiver | SP004 | SP022 |
+| [enableXMLParserSecurity](#2473349) | true | [2473349](https://me.sap.com/notes/2473349/E) | Receiver | SP004 | SP022 |
+| [encodingFormat](#note-2544233) | UTF-8 | [2544233](https://me.sap.com/notes/2544233/E) | Sender | SP004 | SP022 |
+| [changeFileEncoding](#note-2544233) | false | --- | Sender | SP004 | SP022 |
+| [enableZlibCompression](#enablezlibcompression) | false | [2638660](https://me.sap.com/notes/2638660/E) | Sender/Receiver | SP004 | SP022 |
+| [customPreferredAuthentication](#note-2655648) | gssapi-with-mic,publickey,keyboard-interactive,password | [2655648](https://me.sap.com/notes/2655648/E) | Sender/Receiver | SP005 | SP022 |
+| [enableFCCImprovised](#2663129) | false | [2663129](https://me.sap.com/notes/2663129/E) | Sender | SP005 | SP022 |
+| [encodingScheme](#note-2719363) | UTF-8 | [2719363](https://me.sap.com/notes/2719363/E) | Receiver | SP005 | SP022 |
+| [attachmentName.overwrite](#2735578) | false | [2735578](https://me.sap.com/notes/2735578/E) | Sender | SP004 | SP022 |
+| [retain.unzip.name](#2735578) | false | [2735578](https://me.sap.com/notes/2735578/E) | Sender | SP004 | SP022 |
+| [checkChunkInterrupted](#2742386) | false | [2742386](https://me.sap.com/notes/2742386/E) | Receiver | SP004 | SP022 |
+| [triggerFileOption](#2889362) | false | [2889362](https://me.sap.com/notes/2889362/E) | Sender | SP005 | SP022 |
+| [maxFilesPerPolling](#note-3091399) | -1 | [3091399](https://me.sap.com/notes/3091399/E) | Sender | - | SP023 |
+| [archiveXMLContent](#note-3199519) | false | [3199519](https://me.sap.com/notes/3199519/E) | Sender | SP005 | SP022 |
 
 # Note 2666925
 ## Symptom
@@ -284,3 +284,182 @@ A new parameter *file.encoding* could be added in the advanced mode table sectio
 	Eg: file.encoding = ISO-8859-1
 
 Applicable for both Sender and Receiver Side of SFTP Channel Processing.
+
+
+# 1850220 
+## Symptom
+
+1. In certain SFTP servers the listing of files fails and no files are picked up. The channel always shows 'No new file' and 'Found 0 files' even though there are files in the directory of the SFTP server.
+
+2. Inconsistent behavior of the SFTP Adapter when Additional file(s) option is selected and few files are set as optional
+
+## Reason and Prerequisites
+1. In the SFTP adapter the listing of file was performed by using the ls command on current directory i.e., ".". However the listing of file is successful if the complete path is provided. Logon to the SFTP server via a terminal client like ssh and then check if you can execute the command:
+
+	ls
+
+
+If the above command fails then apply the patch.
+
+2. When you have additional files that needs to be processed, the channel reports error's on files that are set as optional.
+
+ 
+
+## Solution
+This option is now configurable. Navigate to the Advanced tab of the sender channel and select the advanced mode option. Add the additional parameter called *usePathForLs* with value as *true*.
+
+
+
+# 2735578
+
+## Symptom
+SFTP receiver can store the attachments in the target directory with "store attachments" option. To configure filename of the attachment, SFTP adapter provides several parameters.
+
+## Reason and Prerequisites
+Explaination of different parameters for storing an attachment in SFTP adapter.
+
+## Solution
+1. *retain.attachment.name* : Default value of the parameter is *false*. When the value is *false*, attachment name will be \<MainPayloadName>\_\<attachmentName>. Set the value to *true* if you want to retain the attachment name as original file name. (i.e. \<attachmentName>)
+
+2. *attachmentName.overwrite* : Default value of the paramter is *false*. If the parameter value is set to *false* and an attachment name is already present in the target directory, dynamic counter("\_counter") is appended to the filename of the attachment. Set the parameter value is *true* to overwrite the attachment name in the target directory. This parameter is available from SP04PL55 and SP05PL23 onwards. Refer to note #2733705 - Overwrite the attachment name in SFTP adapter for more information.
+
+3. *retain.unzip.name* : Default value of the parameter is *false*. When PayloadZipBean is used to unzip the file and "retain.attachment.name" is set to *true*, by default one of the attachment file names gets replaced by main file name and remaining attachments retain the filenames from zip file. This is the default behavior( i.e. when the parameter value is *false*). When PayloadZipBean is used to unzip the file, the first one in the zip file is set as main payload of the XI message and its filename is overwritten with receiver side configurations. To retain the filename of the main payload with the attachment name, set this parameter to *true*. This parameter is available from SP04PL55 and SP05PL23 onwards.
+
+
+# 2770607
+## Symptom
+In order to evalute temporary name scheme from message header, choose write mode as "temporary mode" in the receiver channel. Define Temporary Name Scheme in the message header (technical name: TargetTempFileName). To set the temp file name from message header follow the resolution.
+
+
+## Reason and Prerequisites
+This is a missing functionality in SFTP adapter.
+
+## Solution
+A new additional parameter is introduced at receiver channel: *temp.asma*. The default value of this parameter is *false*. When the parameter's value is *false*, temp file name will not be defined from the message header of the PI  message. When the parameter is *true*, temp file name will be defined from the message header of the PI message and this schema name takes precedence over parameter *temp.file.name*.
+
+
+# 2130389
+
+## Symptom
+SFTP Adapter failed to create directory while create directory option in the receiver channel is checked
+
+
+## Reason and Prerequisites
+The reason for the error as evident from testing was extra added path separator prefixed by the code.
+
+Note: This problem is system specific and the fix would not solve the problem if the problem is that of permission denial.
+
+## Solution
+Set parameter with name as *skip.path.separator* and corresponding value as *true* in the Advanced Mode table.
+
+
+# 2238416
+## Symptom
+Polling directory not properly specified. Directory path name is case sensitive
+
+
+## Reason and Prerequisites
+There is a check which has been introduced to assure that the files polled/picked up by SFTP sender belong to only input directory specified in the channel. The check was introduced to restrict SFTP sender channel from polling files from directories other than the one specified in the channel. In some cases the remote path of the directories and the one specified in the channel might differ depending on the Server in which case user will have to skip the check Example of one such case is when server remote path returns relative path as \</directory/> whereas the channel specific path returns \</home/user/directory>.
+
+## Solution
+Enter *skip.directory.check* parameter in the advanced parameter table with corresponding value as *true*
+
+# 2401292
+## Symptom
+SFTP Adapter is being used in the business scenario for message processing. The advanced mode parameter *connection.mode.permanent* is set to *true* to establish a permanent connection with the SFTP server. During message processing, it has been noticed that the messages fail with "directory doesn't exist" error intermittently.
+
+## Reason and Prerequisites
+
+SFTP Adapter uses Jcraft library to check the existence of configured target directory. When the advanced mode parameter *connection.mode.permanent* is set to *true* and some problem occurs with the existing connection, the check for configured directory fails with error "directory doesn't exist" even if the directory exists.
+
+## Solution
+This issue has been resolved by code changes. 
+
+An advanced mode parameter *check.resource.int* has been introduced. After setting the parameter *check.resource.int* with value *true*, an additional check will be performed to ensure the existence of directory. The default value for the parameter  *check.resource.int* is *false*.  The parameter *check.resource.int* should only be set in the receiver channel which is processing batch files or huge number of files. Also, before setting this parameter, it should be ensured that the target directory configured in the channel is correct and found during runtime. 
+
+
+# 2424450
+## Symptom
+In SFTP Adapter, the same file at the Sender channel is processed multiple times. This can be due to the following reasons.
+
+1. The fact that the source file was not deleted after processing the first time due to some run time issues (like file locks, network faults, etc).
+2. In cluster node environment where multiple server nodes try to process the same file simultaneously.
+
+As a result, the same transaction gets executed twice, which is erroneous.
+
+## Reason and Prerequisites
+The issue occurs as there is no check at start of processing to validate if a file has already been processed once. In case the file is already processed once, it has to be skipped and should not be processed a second time.
+
+## Solution
+The solution involves a source code fix. At the start of processing, we validate if the file has already been processed (i.e file has been sent from the Sender Channel to the Module processor successfully). If the file has already been processed once, we skip the processing of the current file and move it to a secondary folder named *DuplicateMessageContent* which is located within the Source Directory mentioned in the Sender Channel Configuration.
+
+To enable this new feature, the additional parameter *removeProcessedFiles* has to be set to *true*.
+
+Note: Ensure that necessary write permission is provided for the PI SFTP Adapter to create a new Directory named *DuplicateMessageContent* within the Source Directory. If sufficient permissions are not provided, it will result in a run time exception.
+
+
+# 2473349
+## Symptom
+At present, the XML parser in SFTP adapter only allows up to 2 levels for content conversion at the receiver end. If there are more than 2 levels, the following error message is encountered.
+*Message processing failed. Cause: javax.resource.ResourceException: org.xml.sax.SAXException: XML upto 2 level is accepted for conversion.*
+
+Eg:
+
+	<doc>
+		<Header>
+		   <Record>
+		           <col1>L1</col1>
+		           <col2>L2</col2>
+		           <col3>L3</col3>
+		   </Record>
+		</Header>
+	</doc>
+
+In the above example,
+
+                                Level1 - <doc>
+                                Level2 - <Header>
+                                Level3 - <Record>
+
+## Reason and Prerequisites
+The error is occurs due to a limitation with the current XML parser library used in the XML.
+
+## Solution
+Source level changes to support improved XML parsing. In addition to improving the parsing, the patch also provides additional XML parsing security, which is enabled by default. In case the user wants to disable security while parsing the XML (due to some business requirement), they can set the additional parameter *enableXMLParserSecurity* to *false* in the receiver channel configuration.
+
+# 2663129
+## Symptom
+During conversion of CSV to XML in SFTP sender channel (FCC mode) processing of large files causes OutOfMemoryException even if "Recordsets per Message" is set (Recordsets per Message specifies the number of recordsets to be grouped together in a message).
+
+## Reason and Prerequisites
+During FCC mode complete payload is read from the source even if "Recordsets per Message" parameter is set after which conversion to xml is carried out. This increases the memory consumption during file processing which will eventually lead to OutOfMemoryException.
+
+## Solution
+A new additional parameter is introduced at sender channel: *enableFCCImprovised*. The default value of this parameter is *false*. When the parameter's value is *false*, SFTP adapter will have existing behavior i.e. file is read completely from the source directory and then the conversion is carried out. When the parameter value is set to *true*, input file is read partially based on the "Recordsets per Message" parameter resulting in less load to the memory.
+
+
+# 2742386
+## Symptom
+You have configured Chunk Mode in sender channel. In SFTP receiver channel, if there is some network issue while writing the chunk to target directory, you observe file is getting corrupted.
+
+## Reason and Prerequisites
+As per the current design, if transfer of chunk to the target directory is interrupted, it will transfer the complete chunk again and as a result file is getting corrupted.
+
+## Solution
+A new additional parameter is introduced at receiver channel: *checkChunkInterrupted*. The default value of this parameter is *false*. When the parameter value is set to *true* and transfer of chunk to the target directory is interrupted, it will try to resume the chunk transfer instead of transferring the complete chunk again.
+
+# 2889362
+## Symptom
+When an application writes a batch of files to the source directory, the SFTP Adapter should not process the files until the entire batch is written.
+
+
+## Reason and Prerequisites
+As per the current design, as soon as the connection is established between the SFTP Server and the SFTP Adapter, the file(s) are picked up from the source directory and the processing starts.
+The completion of the batch is indicated by writing a file with an extension *.trigger* in the source directory.
+
+## Solution
+Code changes have been made to provide the new functionality. Kindly set the advance mode parameter *triggerFileOption* to *true* in the SFTP Sender Channel.
+
+In the source directory, the files will not be processed by the SFTP Adapter until the trigger file (a file with *.trigger* extension) is written. The file name and the content of the trigger file does not matter. Once the trigger file is written, all the source files written before the trigger file, are processed. If there are multiple trigger files in the source directory, source files written before the latest trigger file are processed. Once the source files are processed, the trigger file(s) is (or are) deleted.
+
+If the user does not have the permissions to delete the trigger file, an error saying "deleting of file <<.\*.trigger>> failed..." is displayed in the channel monitoring page. However, source files with the timestamp less than that of trigger file will be processed.
