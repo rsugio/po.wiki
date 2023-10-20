@@ -45,7 +45,7 @@ _N.B. Минимальная версия SP указана ниже для ка
 | includeDTDsInOutput | [3011571](https://me.sap.com/notes/3011571) | Sender/Receiver | ? | ?	| ? |
 | usedOAuthHTTPLib | [3102383](https://me.sap.com/notes/3102383) | Receiver | ? | ?	| ? |
 | [encodeMessageResultValue](#note-3271437)  | [3271437](https://me.sap.com/notes/3271437) | Sender | ※ | ※	| SP022 |
-| readXMLWithConfiguredEncoding | [3287133](https://me.sap.com/notes/3287133)  | Sender | ? | ?	| ? |
+| [readXMLWithConfiguredEncoding](#3287133) | [3287133](https://me.sap.com/notes/3287133)  | Sender | ※ | ※	| SP024 |
 | [addXMLDeclaration](#note-3063543) | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ※ | ※	| SP016 |
 | [setStandaloneNo](#note-3063543) | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ※ | ※	| SP016 |
 
@@ -411,3 +411,19 @@ With this SAP Note a new module parameter for REST adapter bean module is implem
 *Note: Use this parameter only for scenarios including synchronous XI messages with Quality of Service **BestEffort**. For asynchronous XI messages with Quality Of Service **ExactlyOnce** it could have misleading behavior! If you need to see the server non-20x responses in asynchronous cases, then check configurations from SAP Note 2310654 which allow REST adapter to trace them into the asynchronous request XI message audit log for information purposes.*
 
 If the upper parameter is set to *true*, an XI Application Error message with payload from the original response displays. The request message also is set to XI Application Error, which leads to DLVD state of the message.
+
+# 3287133 
+## Symptom
+You are using SAP PO and have configured REST Sender Channel with Input Message Format Character Set: Manual Value. You are observing that even different Character Set Name is configured the XML payload always try to be read as utf-8. You may observe following error:
+
+Fatal error while processing inbound message. *com.sap.aii.af.lib.mp.module.ModuleException: java.lang.RuntimeException: org.xml.sax.SAXParseException; lineNumber: #; columnNumber: ##; Invalid byte 2 of 3-byte UTF-8 sequence*
+
+
+## Reason and Prerequisites
+Current implementation of the Rest Sender Channel parse all incoming XML payload with **utf-8** by default.
+
+## Solution
+With this SAP Note is introduced new module parameter, that allows you to enforce the REST Sender channel to use the configured character encoding for the incoming XML payload.
+
+- Parameter: *readXMLWithConfiguredEncoding*
+- Value: *true* (default: *false*)
