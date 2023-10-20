@@ -10,7 +10,7 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [http2.version](#http2) | [2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
 | [http.expectContinue](#http2) | [2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
 | [http.enableExpectContinueOver](#note-3130858) | [3130858](https://me.sap.com/notes/3130858) | Receiver | ※ | ※	| SP022 |
-| traceResponse | [2310654](https://me.sap.com/notes/2310654) | Receiver | ? | ?	| ? |
+| [traceResponse](#2310654) | [2310654](https://me.sap.com/notes/2310654) | Receiver | SP017 | SP012	| SP003 |
 | EncodeURL | [3355849](https://me.sap.com/notes/3355849) | Sender/Receiver | ? | ?	| ? |
 | verifyHostname | --- | Receiver | ※ | ※	| ? |
 | [validateBasicConstraints](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
@@ -427,3 +427,18 @@ With this SAP Note is introduced new module parameter, that allows you to enforc
 
 - Parameter: *readXMLWithConfiguredEncoding*
 - Value: *true* (default: *false*)
+
+# 2310654
+## Symptom
+You use PI and have configured REST receiver channel for asynchronous interface. Despite the asynchronous nature of the communication it may happen the partner server to rertun non-202 HTTP codes in case of processing errors on server side.
+
+## Reason and Prerequisites
+Due to asynchronous nature of the interface no XI response message is produced or expected, which could lead to loss of information about the processing errors returned by the partner server.
+
+## Solution
+With this SAP Note a new module property for the 'rest' module has been introduced that allows partner server non-202 error responses to be traced in message audit log for further analysis.
+
+To enable message audit log traces for the non-202 error responses open for edit the REST channel, go to Module tab, and add following property with module key 'rest':
+
+- Property Name: *traceResponse*
+- Property Value: *true* or *false* (default: *false* - no responses will be traced)
