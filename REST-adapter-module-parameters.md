@@ -33,7 +33,7 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [setAppErrorOnCustomMessage](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ |  ※	| SP013 |
 | [faultInterface](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ | ※	| SP013 |
 | [faultInterfaceNS](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ | ※	| SP013 |
-| useResponseErrorMessage | [2223623](https://me.sap.com/notes/2223623) | Receiver | ? | ?	| ? |
+| [useResponseErrorMessage](#2223623) | [2223623](https://me.sap.com/notes/2223623) | Receiver | SP016 | SP011	| SP000 |
 | convertToXML11 | [2378808](https://me.sap.com/notes/2378808)  | Sender/Receiver | ? | ?	| ? |
 | setIgnoredElements | [2743939](https://me.sap.com/notes/2743939)  | Sender/Receiver | ? | ?	| ? |
 | setIgnoreEmptyArrayValues | [2670521](https://me.sap.com/notes/2670521)  | Sender/Receiver | ? | ?	| ? |
@@ -392,3 +392,22 @@ With this change there is a new REST Sender adapter module parameter provided. A
 
 - Parameter: _encodeMessageResultValue_
 - Value: _true_
+
+
+# 2223623
+## Symptom
+You use Process Integration (PI) and you configure a REST receiver channel with no custom error handling of the response, which sends the payload to the partner server. If the partner server responds with non-200 HTTP code, the original response payload is lost.
+
+## Reason and Prerequisites
+When non-200 HTTP response is received by the REST receiver channel, an exception is thrown resulting in the creation of XI Application Error message and the original response payload is lost.
+
+## Solution
+The issue is solved with a program correction in REST adapter that creates XI Application Error message with payload from the original response if there is any. 
+With this SAP Note a new module parameter for REST adapter bean module is implemented, which allows the REST adapter to create XI Application Error message with payload from the original response:
+
+- Parameter name: *useResponseErrorMessage*
+- Parameter value: *true* or *false* (default: *false*)
+
+*Note: Use this parameter only for scenarios including synchronous XI messages with Quality of Service **BestEffort**. For asynchronous XI messages with Quality Of Service **ExactlyOnce** it could have misleading behavior! If you need to see the server non-20x responses in asynchronous cases, then check configurations from SAP Note 2310654 which allow REST adapter to trace them into the asynchronous request XI message audit log for information purposes.*
+
+If the upper parameter is set to *true*, an XI Application Error message with payload from the original response displays. The request message also is set to XI Application Error, which leads to DLVD state of the message.
