@@ -1,2 +1,12 @@
 # Russian SAP integration user group
 ## Process Orchestration
+
+## Adapter module parameters (Java)
+
+- [File / FTP adapter](./FILE-FTP-adapter-module-parameters)
+- [JDBC adapter](./JDBC-Adapter-advanced-parameters)
+- [Mail adapter](./Mail-adapter-module-parameters)
+- [REST adapter](./REST-adapter-module-parameters)
+- [SFTP adapter](./SFTP-adapter-module-parameters)
+- IDOC_AAE adapter
+- HTTP_AAE adapter
