@@ -11,39 +11,39 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [http.expectContinue](#http2) | [2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
 | [http.enableExpectContinueOver](#note-3130858) | [3130858](https://me.sap.com/notes/3130858) | Receiver | ※ | ※	| SP022 |
 | [traceResponse](#2310654) | [2310654](https://me.sap.com/notes/2310654) | Receiver | SP017 | SP012	| SP003 |
-| EncodeURL | [3355849](https://me.sap.com/notes/3355849) | Sender/Receiver | ? | ?	| ? |
+| [EncodeURL](#encodeurl) | [2215187](https://me.sap.com/notes/2215187) | Sender/Receiver | SP016 | SP011	| SP000 |
 | verifyHostname | --- | Receiver | ※ | ※	| ? |
 | [validateBasicConstraints](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
 | [minSSLVersion](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
 | [maxSSLVersion](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
-| trustedStore | [3365589](https://me.sap.com/notes/3365589/E) | Receiver | ? | ?	| ? |
-| EncodeURLPath | [2966179](https://me.sap.com/notes/2966179) | Receiver | ? | ?	| ? |
-| enablePercentEncoding | [3035182](https://me.sap.com/notes/3035182) | Receiver | ? | ?	| ? |
-| http.nonProxyHosts | [2580993](https://me.sap.com/notes/2580993) | Receiver | ? | ?	| ? |
-| httpChunkStream | [2651567](https://me.sap.com/notes/2651567) | Receiver | ? | ?	| ? |
+| trustedStore | --- | Receiver | ? | ?	| ? |
+| [EncodeURLPath](#encodeurlpath) | [2966179](https://me.sap.com/notes/2966179) | Receiver | ※ | ※	| SP014 |
+| [enablePercentEncoding](#enablepercentencoding) | [3035182](https://me.sap.com/notes/3035182) | Receiver | ※ | ※	| SP016 |
+| [http.nonProxyHosts](#httpnonproxyhosts) | [2580993](https://me.sap.com/notes/2580993) | Receiver | ※ | ※	| SP007 |
+| [httpChunkStream](#httpchunkstream) | [2651567](https://me.sap.com/notes/2651567) | Receiver | ※ | ※	| SP009 |
 | [Oauth20AutorizationServerRequestType](#oauth20autorizationserverrequesttype) | [2878625](https://me.sap.com/notes/2878625) | Receiver | ※ | ※	| SP013 |
 | [useJDKSSF](#note-2229837) | [2229837](https://me.sap.com/notes/2229837) | Receiver | SP014 | SP012	| SP002 |
-| useUTF8CredentialsEncoding | [2620505](https://me.sap.com/notes/2620505) | Receiver | ? | ?	| ? |
+| [useUTF8CredentialsEncoding](#useutf8credentialsencoding) | [2620505](https://me.sap.com/notes/2620505) | Receiver | SP022 | SP017	| SP010 |
 | [doNotSendDefaultPort](#donotsenddefaultport) | [2897317](https://me.sap.com/notes/2897317) | Receiver | ※ | ※	| SP009 |
-| overrideHttpMethod | [2498897](https://me.sap.com/notes/2498897) | Receiver | ? | ?	| ? |
-| ProceedRedirects | [2238546](https://me.sap.com/notes/2238546) | Receiver | ? | ?	| ? |
-| transferCookieOnRedirect | [2461114](https://me.sap.com/notes/2461114) | Receiver | ? | ?	| ? |
+| [overrideHttpMethod](#overridehttpmethod) | [2498897](https://me.sap.com/notes/2498897) | Receiver | ※ | ※	| SP009 |
+| [ProceedRedirects](#proceedredirects) | [2238546](https://me.sap.com/notes/2238546) | Receiver | SP016 | SP012	| SP000 |
+| [transferCookieOnRedirect](#transfercookieonredirect) | [2461114](https://me.sap.com/notes/2461114) | Receiver | SP020 | SP015	| SP006 |
 | [skipCustomResultConversion](#skipcustomresultconversion) | [2768991](https://me.sap.com/notes/2768991) | Receiver | SP009 | SP014	| SP009 |
 | [mergeHTTPResultWithoutWrapper](#skipcustomresultconversion) | [2768991](https://me.sap.com/notes/2768991) | Receiver | SP009 | SP014	| SP009 |
 | [setAppErrorOnCustomMessage](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ |  ※	| SP013 |
 | [faultInterface](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ | ※	| SP013 |
 | [faultInterfaceNS](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ | ※	| SP013 |
 | [useResponseErrorMessage](#2223623) | [2223623](https://me.sap.com/notes/2223623) | Receiver | SP016 | SP011	| SP000 |
-| convertToXML11 | [2378808](https://me.sap.com/notes/2378808)  | Sender/Receiver | ? | ?	| ? |
-| setIgnoredElements | [2743939](https://me.sap.com/notes/2743939)  | Sender/Receiver | ? | ?	| ? |
-| setIgnoreEmptyArrayValues | [2670521](https://me.sap.com/notes/2670521)  | Sender/Receiver | ? | ?	| ? |
-| setEscapeForwardSlashAlways | [3266051](https://me.sap.com/notes/3266051) | Sender/Receiver | ? | ?	| ? |
+| convertToXML11 | [2378808](https://me.sap.com/notes/2378808)  | Sender/Receiver | SP016 | SP011	| SP007 |
+| [setIgnoredElements](#setignoredelements) | [2465948](https://me.sap.com/notes/2465948)  | Sender/Receiver | SP017 | SP012 | SP007 |
+| [setIgnoreEmptyArrayValues](#setignoreemptyarrayvalues) | [2670521](https://me.sap.com/notes/2670521)  | Sender/Receiver | SP022 | SP017	| SP010 |
+| [setEscapeForwardSlashAlways](#setescapeforwardslashalways) | [3266051](https://me.sap.com/notes/3266051) | Sender/Receiver | ※ | ※	| SP023 |
 | [escapeNonXML10Symbols](#xml-11) | [2419064](https://me.sap.com/notes/2419064) | Sender/Receiver | SP016 | SP011	| SP006 |
 | [escapeSequence](#xml-11) | [2419064](https://me.sap.com/notes/2419064) | Receiver | SP016 | SP011	| SP006 |
 | [escapeRestricted](#xml-11) | [2419064](https://me.sap.com/notes/2419064) | Sender/Receiver | SP016 | SP011	| SP006 |
 | [setRequestXIDynamicHeaders](#setrequestxidynamicheaders) | [2403987](https://me.sap.com/notes/2403987) | Sender/Receiver | SP017 | SP012	| SP004 |
-| includeDTDsInOutput | [3011571](https://me.sap.com/notes/3011571) | Sender/Receiver | ? | ?	| ? |
-| usedOAuthHTTPLib | [3102383](https://me.sap.com/notes/3102383) | Receiver | ? | ?	| ? |
+| [includeDTDsInOutput](#includedtdsinoutput) | [3011571](https://me.sap.com/notes/3011571) | Sender/Receiver | ※ | ※	| SP016 |
+| usedOAuthHTTPLib | [3102383](https://me.sap.com/notes/3102383) | Receiver | ※ | ※	| SP021 |
 | [encodeMessageResultValue](#note-3271437)  | [3271437](https://me.sap.com/notes/3271437) | Sender | ※ | ※	| SP022 |
 | [readXMLWithConfiguredEncoding](#3287133) | [3287133](https://me.sap.com/notes/3287133)  | Sender | ※ | ※	| SP024 |
 | [addXMLDeclaration](#note-3063543) | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ※ | ※	| SP016 |
@@ -442,3 +442,239 @@ To enable message audit log traces for the non-202 error responses open for edit
 
 - Property Name: *traceResponse*
 - Property Value: *true* or *false* (default: *false* - no responses will be traced)
+
+
+# includeDTDsInOutput
+## Symptom
+You have configured a REST Sender channel, which sends XML response to the partner server. 
+If the XML payload from the response XI message contains DOCTYPE definitions, they are removed by the REST Adapter, when sending the response to the partner server.
+
+## Reason and Prerequisites
+For security reasons (avoiding XML injection), the DOM transformer is configured to ignore DOCTYPE XML entities and produce the response XML document without them.
+
+## Solution
+With this SAP Note a new module parameter for sender REST adapter bean module has been introduced, which allows DOM transformer to include the DOCTYPE entities into the request XML document:
+
+- Parameter name: *includeDTDsInOutput*
+- Parameter value: *true* or *false* (default: *false*)
+
+If parameter is set to *true*,  the DOCTYPE entities are included into the request XML document.
+
+# setEscapeForwardSlashAlways
+## Symptom
+You are using SAP Process Orchestration and REST adapter channel configured with conversion from XML to JSON. 
+You upgrade your system to SAP NetWeaver 7.50 SPS25 or upper and you observe the JSON output is changed:
+
+	Input value of XML element: *01/01/2021*
+	Output value of JSON element after conversion(before update to NW 7.50 SP025): *01\\\/01\\\/2021*
+	Output value of JSON element after conversion(after update to NW 7.50 SP025): *01/01/2021*
+
+
+## Reason and Prerequisites
+Program error
+
+## Solution
+
+With this Note the old behavor is returned. With the current change also is provided the option to use the new output format in the REST adapter. To use the output format without the escape character a new channel module parameter is added:
+
+- Parameter: *setEscapeForwardSlashAlways*
+- Value: *false*
+
+If the value is not configured or have a different value than *false* (case insensitive) the value is considered as *true*
+
+# setIgnoreEmptyArrayValues
+## Symptom
+You use Process Integration (PI) and you configure REST sender channel with JSON Output Message Format, and selected option *Convert XML Payload to JSON*. You observe that the converted JSON message contains an Array object with an empty element like \[""\], but the expected conversion is empty Array \[\].
+
+
+## Reason and Prerequisites
+The current implementation of the REST Adapter does not allow you to have empty JSON Array with no elements after conversion.
+
+## Solution
+With this SAP Note a new module parameter for REST sender channel is introduced:
+
+- Parameter name: *setIgnoreEmptyArrayValues*
+- Parameter value: *true* or *false* (default: *false*)
+
+It allows you to remove the empty element of a JSON Array type Object after conversion from XML to JSON.
+
+# setIgnoredElements
+## Symptom
+While you use REST receiver channel, the outer element of the XML could be removed from the converted JSON message, but cannot remove any other XML tag.
+
+## Reason and Prerequisites
+The current implementation of the REST Adapter does not allow you to remove any other XML elements, except the root element, while you convert it to JSON message.
+
+## Solution
+With this SAP Note a new module parameter called *setIgnoredElements* for the REST receiver channel is introduced. 
+
+It takes the String values defining the XML tag, which should be removed from the JSON message after converting the XML payload. If you have to remove more than one element, use comma as separator (example: *one, two*). Don't use quotes in the value field.
+
+
+# transferCookieOnRedirect
+## Symptom
+You use PI REST receiver channel, which is configured to follow HTTP redirects.
+
+You observe that when HTTP response is received with HTTP status code 301, 302 or 307 and a Set-Cookie header, the Set-Cookie header information is not included into the redirected HTTP call.
+
+## Reason and Prerequisites
+Current implementation of REST Adapter does not transfer any the cookie information in the redirected HTTP call.
+
+## Solution
+With this SAP Note a new module parameter called *transferCookieOnRedirect* is introduced for REST receiver channel.
+
+It takes boolean values defining if the given header *Set-Cookie* from the response should be transferred to *Cookie* header of the redirected HTTP call. The default value is *false* and the cookie is not transferred.
+
+# ProceedRedirects
+## Symptom
+You have a REST receiver or REST sender with poll channel and the URL it calls returns an HTTP 301, 302 or 307 responses, expecting that the request will be redirected as per the HTTP specification for further processing. For example many load-balancers are implemented to use this mechanism. However, you observe that in PI REST adapter the redirect HTTP responses are treated as error responses and an exception is thrown so that the message fails instead of proceeding.
+
+## Reason and Prerequisites
+The HTTP redirect response support client side (i.e. for REST receivers and REST senders with poll) was missing before this SAP Note. As per the HTTP specification, this are valid responses and should be managed accordingly. In correspondence to this, the new functionality is implemented in the following way:
+
+- All HTTP 310, HTTP 302 and HTTP 307 responses are automatically proceeded for GET and HEAD HTTP requests, as per the specification;
+- For all the other supported by the REST adapter HTTP request types (POST, PUT, DELETE) proceeding the processing of the redirect response are also proceeded by default. Since the specification states that a user confirmation should be possible for these request types, a new module parameter is added *ProceedRedirects* with default value *true*. If this parameter is missing or has any other value than *false*, all redirects will be proceeded further.
+
+The parameter can be set as a module parameter of *sap.com/com.sap.aii.adapter.rest.app/RESTAdapterBean* module for REST receiver channels and of *CallSapAdapter* module for REST sender channels with poll.
+
+## Solution
+
+Your PI system must have a version with the functionality available. There are no further steps in case you need to proceed with HTTP redirect responses in all cases.
+
+In case you do not want to proceed with redirects for any reason, you need additionally perform the following manual actions for REST receiver channels in the module chain:
+
+- Module: *sap.com/com.sap.aii.adapter.rest.app/RESTAdapterBean*
+- Parameter: *ProceedRedirects*
+- Value: *false*
+
+
+In case you do not want to proceed with redirects for any reason, you need additionally perform the following manual actions for REST sender channels with poll in the module chain:
+
+- Module: *CallSapAdapter*
+- Parameter: *ProceedRedirects*
+- Value: *false*
+
+# overrideHttpMethod
+## Symptom
+You use PI REST Adapter and need to configure REST receiver channel with PATCH HTTP operation, but there is no option for such HTTP method.
+
+
+## Reason and Prerequisites
+The current implementation of PI REST Adapter uses SAP HttpClient library which does not support PATCH method. In order to use PATCH method you should configure the REST receiver channel to use Apache HttpClient library as described in SAP Note 2483432.
+
+## Solution
+With this SAP Note a new module parameter called *overrideHttpMethod* is introduced for REST receiver channel. 
+It takes string values defining the HTTP method which should be used for the call. By default if no configurations are made the method configured in the channel will be used. 
+You can configure following module parameter to use PATCH method:
+
+- Parameter Name: *overrideHttpMethod*
+- Parameter Value: *PATCH*
+
+# useUTF8CredentialsEncoding
+## Symptom
+You use REST Poller Channel or REST Receiver Channel with configured Basic Authentication. And the configured user and/or password are containing some non-ASCII symbols. You observe that after the REST executes request call, the server is returning **401 Unauthorized** and in the request sent you can find that the base64 encoded authorization header does not match the expected one.
+
+## Reason and Prerequisites
+Current implementation of the REST Adapter does encode the credentials using ISO-8859-1 encoding.
+
+## Solution
+With this SAP Note a new module parameter called *useUTF8CredentialsEncoding* is introduced for REST receiver and REST Poller channel.
+It allows you to specify which credential encoding to be used UTF-8 or ISO-8859-1:
+
+Parameter Name: *useUTF8CredentialsEncoding*
+Parameter Value: *false* (for encoding with ISO-8859-1) / *true* (for encoding with UTF-8) (default: *true*)
+
+# httpChunkStream
+## Symptom
+You use REST Adapter and configure REST receiver channel to use Apache HTTP library (as per SAP Note 2483432). As a result, the sent HTTP request does not contain *Content-Length* header, and the partner server returns: *HTTP/1.1 411 Length Required*
+
+## Reason and Prerequisites
+The Apache HTTP library, which the REST Adapter is using, by default sends requests with chunked transfer encoding, and without *Content-Length* header.
+
+## Solution
+
+With this SAP Note the default transfer is changed to content length based. If you want to use chunked transfer,  then a module parameter of the REST adapter module is available for configuration:
+
+- Parameter name: *httpChunkStream*
+- Parameter value: *true* or *false* (default is *false*) -  defines if chunked stream is used or not.
+
+# http.nonProxyHosts
+## Symptom
+You are using PI REST receiver channel that uses HTTP proxy.
+You observe that the calls to some hosts does not require HTTP proxy for example for OAuth 2.0 authentication calls.
+
+## Reason and Prerequisites
+Current implementation of the REST adapter does not allow to define for which host HTTP calls should pass through proxy.
+
+## Solution
+With this SAP Note a module parameter is introduced to the REST receiver channel that allow to define for which hosts a HTTP proxy will not be used.
+If you want to define a list of hosts for which HTTP proxy will not be used you have to add following module parameters to the REST receiver channel:
+
+- Parameter key: *http.nonProxyHosts*
+- Parameter value: *\<list of hostnames>*. The host names have to be separated by the '|' symbol. Wildcard symbol '\*' is acceptable. Example: *localhost|\*.sap.com|10.\**
+
+
+# enablePercentEncoding
+## Symptom
+You are using REST Receiver Channel with dynamic URL. You noticed that the space character is encoded with a + sign in the REST Adapter instead of a %20 sign. You have already deployed SAP Note 3018477 but you notice that white space characters in the URL path are still encoded with the + sign.
+
+## Reason and Prerequisites
+The white spaces were previously encoded as a %20 sign only for query objects after the '?' sign in the URL.
+
+## Solution
+With this SAP Note an encoding of white space characters with a %20 sign is introduced for the entire length of the URL.
+
+To activate the encoding of white space characters with a %20 sign you can specify the following parameters of the 'rest' module in the module configuration tab of the REST Receiver channel:
+
+- Parameter name: *enablePercentEncoding*
+- Parameter value: *true* or *false* (default is *false*)
+
+# EncodeURLPath
+## Symptom
+You are using REST Receiver Channel and the URL is dynamically built using placeholder patterns and you have set Module Parameter *EncodeURL* to *false*. You observe that dynamic URL is incorrectly generated, containing strings like **{amp{}er{}sand}**.
+
+
+## Reason and Prerequisites
+This behavior is side effect of SAP Note 2954026.
+
+## Solution
+With this SAP Note the upper behavior is corrected.
+
+To improve the behavior of replacing placeholders and encoding them, a new Module Parameter is introduced: *EncodeURLPath*.
+
+- Parameter name: *EncodeURLPath*
+- Parameter value: *true* or *false* 
+
+Default value: *false*, the placeholders before the “?” symbol are not encoded. If set to *true* placeholders are encoded.
+
+*Note:* To avoid unexpected results we strongly recommend building the URL Pattern in a stricter way. 
+For example: when encoding is enabled, we recommend using *{placeholder1}?{placeholder2}* instead of just one placeholder that contains the “?” symbol. This configuration will make it easier to distinguish the Query Part that must be encoded from the URL Path. Having “?” in your placeholder may lead to an unexpected result.
+
+# EncodeURL
+## Symptom
+You have a REST receiver or REST sender with poll channel and the URL it calls has a query string to be constructed in a dynamic or static way. After having applied SAP Note 2138435  you observe that the dynamically constructed parts of the query string are encoded in UTF-8, while the static are not. There is no way to decide to not encode query strings.
+
+
+## Reason and Prerequisites
+There are several standards that affect URL query strings encoding – RFC 3986 (now considered to be obsolete) and HTML specification (http://www.w3.org/html/wg/drafts/html/master/#form-submission). There are many discussions and decisions whether the URL encoding should be UTF-8 or  ISO-8859-1, however all the contemporary browsers encode in UTF-8, which is considered now to be the recommendation. That is the reason why the implementation for PI REST adapter uses also UTF-8 encoding, which should be understood by any server.
+
+Another guideline followed is the recommendation to either encode (the preferred option) or do not encode all the parts of the query string.
+
+With the change of this note all the query string parts are encoded in UTF-8 character encoding by default. For all the cases when the URL encoding is not desired for some reason, a new module parameter is added, *EncodeURL* with default value *true*, that can be configured by communication channel. If this parameter is missing or has any other value than *false*, all parts of the URL query string will be encoded in UTF-8. If its value is set to *false*, no part will be encoded.
+
+There is no option to encode only some parts and leave others not encoded as it contradicts the contemporary standards.
+The parameter can be set as a module parameter of *sap.com/com.sap.aii.adapter.rest.app/RESTAdapterBean* module for REST receiver channels and of *CallSapAdapter* module for REST sender channels with poll.
+
+## Solution
+
+Your PI system must have a version with the functionality available. There are no further steps in case you need to have the recommended way of URL encoding.
+
+For REST receiver channels in the module chain:
+- Module: *sap.com/com.sap.aii.adapter.rest.app/RESTAdapterBean*
+- Parameter: *EncodeURL*
+- Value: *false*
+
+For REST sender channels with poll in the module chain:
+- Module: *CallSapAdapter*
+- Parameter: *EncodeURL*
+- Value: *false*
