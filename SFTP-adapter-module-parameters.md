@@ -45,8 +45,11 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [retain.unzip.name](#2735578) | false | [2735578](https://me.sap.com/notes/2735578/E) | Sender | SP004 | SP022 |
 | [checkChunkInterrupted](#2742386) | false | [2742386](https://me.sap.com/notes/2742386/E) | Receiver | SP004 | SP022 |
 | [triggerFileOption](#2889362) | false | [2889362](https://me.sap.com/notes/2889362/E) | Sender | SP005 | SP022 |
-| [maxFilesPerPolling](#note-3091399) | -1 | [3091399](https://me.sap.com/notes/3091399/E) | Sender | - | SP023 |
+| [maxFilesPerPolling](#note-3091399) | -1 | [3091399](https://me.sap.com/notes/3091399/E) | Sender | ※ | SP023 |
 | [archiveXMLContent](#note-3199519) | false | [3199519](https://me.sap.com/notes/3199519/E) | Sender | SP005 | SP022 |
+| [preferredKeyType](#note-3397655)  | ssh-rsa | [3397655](https://me.sap.com/notes/3397655/E) | Sender/Receiver | ※ | SP028 |
+| [fingerprintHash](#note-3397655)  | SHA256 | [3397655](https://me.sap.com/notes/3397655/E) | Sender/Receiver | ※ | SP028 |
+
 
 # Note 2666925
 ## Symptom
@@ -463,3 +466,52 @@ Code changes have been made to provide the new functionality. Kindly set the adv
 In the source directory, the files will not be processed by the SFTP Adapter until the trigger file (a file with *.trigger* extension) is written. The file name and the content of the trigger file does not matter. Once the trigger file is written, all the source files written before the trigger file, are processed. If there are multiple trigger files in the source directory, source files written before the latest trigger file are processed. Once the source files are processed, the trigger file(s) is (or are) deleted.
 
 If the user does not have the permissions to delete the trigger file, an error saying "deleting of file <<.\*.trigger>> failed..." is displayed in the channel monitoring page. However, source files with the timestamp less than that of trigger file will be processed.
+
+# Note 3397655
+## Symptom
+SFTP Adapter is being used in the business scenario for message processing. While message processing, the following error has been observed in the channel logs : Exception received: java.lang.UnsupportedOperationException: promptYesNo(String str) is not implemented yet!
+
+The issue occurs after upgrading the component SAP_XIAF to 7.50 SP028 patch level 0.
+
+
+## Reason and Prerequisites
+In SP28, the jcraft library has been replaced with an upgraded Jsch library as the older one was not supporting a few important algorithms/ciphers needed by the SFTP Adapter/SFTP Servers. In the new Jsch library, MD5 fingerprint option is not supported which caused the UnsupportedOperationException when fingerprint option is used.
+
+## Solution
+The issue has been resolved by code changes.
+
+With this fix, two new advanced mode parameters *preferredKeyType* and *fingerprintHash* are introduced and the default value for these parameters are as follows:
+
+	preferredKeyType = ssh-rsa
+	fingerprintHash = SHA256
+
+In the SFTP Adapter channel configuration, the Server fingerprint has to be set to SHA-256 fingerprint hash value. MD5 hash value is disabled in SP28 by default as it is outdated and insecure for cryptographic purposes, while SHA-256 is a more secure and widely used cryptographic hash function with a longer hash length. MD5 generates a 128-bit (16-byte) hash value whereas SHA-256 generates a 256-bit (32-byte) hash value.
+
+	Fingerprint format before SP28 (MD5 hash value) : b0:67:bb:26:aa:65:0f:32:a1:0d:35:ae:26:85:a2:98
+	Fingerprint format SP28 onwards (SHA-256 hash value): 88:7a:ce:65:b4:a1:3f:c5:f6:38:ce:a5:70:32:ee:38:b6:9d:50:4f:ae:01:0d:ed:e7:26:52:b3:b6:81:10:1f
+
+The channels with old fingerprint setting (MD5 hash value) will fail and the correct/sha-256 fingerprint value will be suggested in the channel logs.
+
+**NOTE**: If needed, the old behavior (i.e., old fingerprint -MD5 hash value) can be enabled again by setting advanced mode parameter *fingerprintHash = MD5*
+
+The following points has to be followed:
+
+1. The correct fingerprint can be verified/collected from the channel log.
+2. The fingerprint can also be taken from the xpi inspector traces. For this, xpi traces can be collected for Example 100 by selecting the location: *com.sap.aii.adapter.sftp*. From the logs, the value for fingerprint can be copied by searching the text *Server Fingerprint*.
+3. The collected fingerprint should be set in the SFTP channel to resolve the issue.
+4. To enable the old behavior (i.e., old fingerprint -MD5 hash value), the following advanced mode channel parameter should be set in each channel: *fingerprintHash = MD5*
+5. To prioritise ECDSA key usage over RSA key, the following advanced mode channel parameter should be set in each channel: *preferredKeyType = sha2* or *ecdsa* or *ecdsa-sha2* or *ecdsa-sha2-nistp256*
+6. It is possible to retrieve in advance of the system update the new SHA256 server fingerprint for internal SFTP servers with the command below:
+
+For remote servers, request this to their administrators to ensure authenticity:
+
+	ssh-keyscan -t ecdsa -p <myport> <myhost> 2>/dev/null | sed "s/^[^ ]* //" | awk '{print $2}' | base64 -d | sha256sum | awk '{print $1}' |  fold -w2 | paste -sd':' -
+	88:7a:ce:65:b4:a1:3f:c5:f6:38:ce:a5:70:32:ee:38:b6:9d:50:4f:ae:01:0d:ed:e7:26:52:b3:b6:81:10:1f
+
+This command is only valid for Linux based systems. For other OS we have currently no similar command.
+
+If multiple SFTP channels are connecting to same SFTP server, then the fingerprint for all those SFTP channels can be updated together using Migration Tool. To run the Integration Directory Migration Tool, please use the following link in target system:
+
+- Open a browser and go to http://\[host]:\[port]/pimon to access the Process Integration tools.
+- Then choose Start of the navigation path 'Configuration and Administration' and from there, open 'Migration Tool.
+- Set the correct fingerprint by replacing the value \*.
