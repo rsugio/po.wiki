@@ -4,9 +4,12 @@ _N.B. Минимальная версия SP указана ниже для ка
 
 Описанные ниже параметры ведутся через параметры модуля
 
-| Parameter | Default | Note | Direction | NW 7.31 | NW 7.40 | NW 7.50 |
-| --- | --- | --- | --- | --- | --- | --- | 
-| [syncTimeout](#synctimeout) | false | [730870](https://me.sap.com/notes/730870/E) | Sender | SP000 | SP000	| SP000 |
+| Parameter | Configuration Space | Default | Note | Direction | NW 7.31 | NW 7.40 | NW 7.50 |
+| --- | --- | --- | --- | --- | --- | --- | --- | 
+| [syncTimeout](#synctimeout) | Module parameter | false | [730870](https://me.sap.com/notes/730870/E) | Sender | SP000 | SP000	| SP000 |
+| rfcadapter.server.testmode.substitute | Advanced mode | false | - | Sender | ? | ?	| ? |
+| rfcadapter.client.testmode.substitute | Advanced mode | false | - | Receiver | ? | ?	| ? |
+| rfcadapter.client.extendedDump | Advanced mode | false | - | Receiver | ? | ?	| ? |
 
 # syncTimeout
 
