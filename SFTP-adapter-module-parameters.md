@@ -47,8 +47,8 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [triggerFileOption](#2889362) | false | [2889362](https://me.sap.com/notes/2889362/E) | Sender | SP005 | SP022 |
 | [maxFilesPerPolling](#note-3091399) | -1 | [3091399](https://me.sap.com/notes/3091399/E) | Sender | ※ | SP023 |
 | [archiveXMLContent](#note-3199519) | false | [3199519](https://me.sap.com/notes/3199519/E) | Sender | SP005 | SP022 |
-| [preferredKeyType](#note-3397655)  | ssh-rsa | [3397655](https://me.sap.com/notes/3397655/E) | Sender/Receiver | ※ | SP028 |
-| [fingerprintHash](#note-3397655)  | SHA256 | [3397655](https://me.sap.com/notes/3397655/E) | Sender/Receiver | ※ | SP028 |
+| [preferredKeyType](#note-3397655)  | ssh-rsa | [3397655](https://me.sap.com/notes/3397655/E) | Sender | ※ | SP028 |
+| [fingerprintHash](#note-3397655)  | SHA256 | [3397655](https://me.sap.com/notes/3397655/E) | Sender | ※ | SP028 |
 
 
 # Note 2666925
