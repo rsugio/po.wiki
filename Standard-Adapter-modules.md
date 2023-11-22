@@ -2,7 +2,7 @@
 
 | Module | Purpose | NWA 7.50 | B2B Addon | Documentation | Useful articles |
 | --- | --- | --- | --- | --- | --- | 
-| AF_Modules/AddSOAPHeaderBean | ? | ✔️ | - | ? | ? |
+| AF_Modules/AddSOAPHeaderBean | Add custom header fields in SOAPHeader section for SOAP calls | ✔️ | - | ? | [SAP Blog](https://blogs.sap.com/2013/11/22/addsoapheaderbean-module/) |
 | AF_Modules/CloneMessageBean | ? | ✔️ | - | ? | ? |
 | AF_Modules/DynamicConfigurationBean | ? | ✔️ | - | ? | ? |
 | AF_Modules/FormDataBean | ? | ✔️ | - | ? | ? |
