@@ -10,4 +10,4 @@
 - [SFTP adapter](./SFTP-adapter-module-parameters)
 - [IDOC_AAE adapter](./IDoc_AAE-adapter-module-parameters)
 - [RFC adapter](./RFC-adapter-module-parameters)
-- HTTP_AAE adapter
+- [HTTP_AAE adapter](./HTTP_AAE-adapter-module-parameters)
