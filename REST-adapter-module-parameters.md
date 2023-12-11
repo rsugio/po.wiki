@@ -2,52 +2,52 @@ _N.B. Данные параметры адаптера доступны и ко�
 
 _N.B. Минимальная версия SP указана ниже для каждой версии NetWeaver. Отражён минимальный SP, который содержит указанную функциональность. Функциональность может быть доступна только начиная с определённого PL в рамках указанной или последующих SP. Детали применимости -- см. релевантные ноты_
 
-| Parameter | Description | Direction | NW 7.31 | NW 7.40 | NW 7.50 |
-| --- | --- | --- | --- | --- | --- | 
-| [addTopLevelJSONObject](#note-2598497) | [2598497](https://me.sap.com/notes/2598497) | Sender | SP022 | SP017	| SP008 |
-| [useAuthPreemptive](#note-2918851) | [2918851](https://me.sap.com/notes/2918851) | Receiver | ※ | ※	| SP013 |
-| [useSAPHttpLibrary](#http2) | [2981647](https://me.sap.com/notes/2981647), [2483432](https://me.sap.com/notes/2483432) | Sender/Receiver | ※ | ※	| SP020 |
-| [http2.version](#http2) | [2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
-| [http.expectContinue](#http2) | [2981647](https://me.sap.com/notes/2981647) | Sender/Receiver | ※ | ※	| SP020 |
-| [http.enableExpectContinueOver](#note-3130858) | [3130858](https://me.sap.com/notes/3130858) | Receiver | ※ | ※	| SP022 |
-| [traceResponse](#2310654) | [2310654](https://me.sap.com/notes/2310654) | Receiver | SP017 | SP012	| SP003 |
-| [EncodeURL](#encodeurl) | [2215187](https://me.sap.com/notes/2215187) | Sender/Receiver | SP016 | SP011	| SP000 |
-| verifyHostname | --- | Receiver | ※ | ※	| ? |
-| [validateBasicConstraints](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
-| [minSSLVersion](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
-| [maxSSLVersion](#tls-12) | [2295870](https://me.sap.com/notes/2295870) | Receiver | SP014 | SP009	| SP002 |
-| trustedStore | --- | Receiver | ? | ?	| ? |
-| [EncodeURLPath](#encodeurlpath) | [2966179](https://me.sap.com/notes/2966179) | Receiver | ※ | ※	| SP014 |
-| [enablePercentEncoding](#enablepercentencoding) | [3035182](https://me.sap.com/notes/3035182) | Receiver | ※ | ※	| SP016 |
-| [http.nonProxyHosts](#httpnonproxyhosts) | [2580993](https://me.sap.com/notes/2580993) | Receiver | ※ | ※	| SP007 |
-| [httpChunkStream](#httpchunkstream) | [2651567](https://me.sap.com/notes/2651567) | Receiver | ※ | ※	| SP009 |
-| [Oauth20AutorizationServerRequestType](#oauth20autorizationserverrequesttype) | [2878625](https://me.sap.com/notes/2878625) | Receiver | ※ | ※	| SP013 |
-| [useJDKSSF](#note-2229837) | [2229837](https://me.sap.com/notes/2229837) | Receiver | SP014 | SP012	| SP002 |
-| [useUTF8CredentialsEncoding](#useutf8credentialsencoding) | [2620505](https://me.sap.com/notes/2620505) | Receiver | SP022 | SP017	| SP010 |
-| [doNotSendDefaultPort](#donotsenddefaultport) | [2897317](https://me.sap.com/notes/2897317) | Receiver | ※ | ※	| SP009 |
-| [overrideHttpMethod](#overridehttpmethod) | [2498897](https://me.sap.com/notes/2498897) | Receiver | ※ | ※	| SP009 |
-| [ProceedRedirects](#proceedredirects) | [2238546](https://me.sap.com/notes/2238546) | Receiver | SP016 | SP012	| SP000 |
-| [transferCookieOnRedirect](#transfercookieonredirect) | [2461114](https://me.sap.com/notes/2461114) | Receiver | SP020 | SP015	| SP006 |
-| [skipCustomResultConversion](#skipcustomresultconversion) | [2768991](https://me.sap.com/notes/2768991) | Receiver | SP009 | SP014	| SP009 |
-| [mergeHTTPResultWithoutWrapper](#skipcustomresultconversion) | [2768991](https://me.sap.com/notes/2768991) | Receiver | SP009 | SP014	| SP009 |
-| [setAppErrorOnCustomMessage](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ |  ※	| SP013 |
-| [faultInterface](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ | ※	| SP013 |
-| [faultInterfaceNS](#setapperroroncustommessage) | [2913362](https://me.sap.com/notes/2913362) | Receiver | ※ | ※	| SP013 |
-| [useResponseErrorMessage](#2223623) | [2223623](https://me.sap.com/notes/2223623) | Receiver | SP016 | SP011	| SP000 |
-| convertToXML11 | [2378808](https://me.sap.com/notes/2378808)  | Sender/Receiver | SP016 | SP011	| SP007 |
-| [setIgnoredElements](#setignoredelements) | [2465948](https://me.sap.com/notes/2465948)  | Sender/Receiver | SP017 | SP012 | SP007 |
-| [setIgnoreEmptyArrayValues](#setignoreemptyarrayvalues) | [2670521](https://me.sap.com/notes/2670521)  | Sender/Receiver | SP022 | SP017	| SP010 |
-| [setEscapeForwardSlashAlways](#setescapeforwardslashalways) | [3266051](https://me.sap.com/notes/3266051) | Sender/Receiver | ※ | ※	| SP023 |
-| [escapeNonXML10Symbols](#xml-11) | [2419064](https://me.sap.com/notes/2419064) | Sender/Receiver | SP016 | SP011	| SP006 |
-| [escapeSequence](#xml-11) | [2419064](https://me.sap.com/notes/2419064) | Receiver | SP016 | SP011	| SP006 |
-| [escapeRestricted](#xml-11) | [2419064](https://me.sap.com/notes/2419064) | Sender/Receiver | SP016 | SP011	| SP006 |
-| [setRequestXIDynamicHeaders](#setrequestxidynamicheaders) | [2403987](https://me.sap.com/notes/2403987) | Sender/Receiver | SP017 | SP012	| SP004 |
-| [includeDTDsInOutput](#includedtdsinoutput) | [3011571](https://me.sap.com/notes/3011571) | Sender/Receiver | ※ | ※	| SP016 |
-| usedOAuthHTTPLib | [3102383](https://me.sap.com/notes/3102383) | Receiver | ※ | ※	| SP021 |
-| [encodeMessageResultValue](#note-3271437)  | [3271437](https://me.sap.com/notes/3271437) | Sender | ※ | ※	| SP022 |
-| [readXMLWithConfiguredEncoding](#3287133) | [3287133](https://me.sap.com/notes/3287133)  | Sender | ※ | ※	| SP024 |
-| [addXMLDeclaration](#note-3063543) | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ※ | ※	| SP016 |
-| [setStandaloneNo](#note-3063543) | [3063543](https://me.sap.com/notes/3063543) | Sender/Receiver | ※ | ※	| SP016 |
+| Parameter | Default | Description | Direction | NW 7.31 | NW 7.40 | NW 7.50 |
+| --- | --- | --- | --- | --- | --- | --- | 
+| [addTopLevelJSONObject](#note-2598497) | (null) | [2598497](https://me.sap.com/notes/2598497) |  Sender | SP022 | SP017	| SP008 |
+| [useAuthPreemptive](#note-2918851) | false |[2918851](https://me.sap.com/notes/2918851) |  Receiver | ※ | ※	| SP013 |
+| [useSAPHttpLibrary](#http2) |sap | [2981647](https://me.sap.com/notes/2981647), [2483432](https://me.sap.com/notes/2483432) |  Sender/Receiver | ※ | ※	| SP020 |
+| [http2.version](#http2) | (null) |[2981647](https://me.sap.com/notes/2981647) |  Sender/Receiver | ※ | ※	| SP020 |
+| [http.expectContinue](#http2) | false | [2981647](https://me.sap.com/notes/2981647) |  Sender/Receiver | ※ | ※	| SP020 |
+| [http.enableExpectContinueOver](#note-3130858) | (null) |  [3130858](https://me.sap.com/notes/3130858) |Receiver | ※ | ※	| SP022 |
+| [traceResponse](#2310654) | false |  [2310654](https://me.sap.com/notes/2310654) | Receiver | SP017 | SP012	| SP003 |
+| [EncodeURL](#encodeurl) | true | [2215187](https://me.sap.com/notes/2215187) | Sender/Receiver | SP016 | SP011	| SP000 |
+| verifyHostname | false | --- | Receiver | ※ | ※	| ? |
+| [validateBasicConstraints](#tls-12) |false | [2295870](https://me.sap.com/notes/2295870) |  Receiver | SP014 | SP009	| SP002 |
+| [minSSLVersion](#tls-12) | (null) |[2295870](https://me.sap.com/notes/2295870) |  Receiver | SP014 | SP009	| SP002 |
+| [maxSSLVersion](#tls-12) | (null) |[2295870](https://me.sap.com/notes/2295870) |  Receiver | SP014 | SP009	| SP002 |
+| trustedStore |  (null) | --- |Receiver | ? | ?	| ? |
+| [EncodeURLPath](#encodeurlpath) | false |[2966179](https://me.sap.com/notes/2966179) |  Receiver | ※ | ※	| SP014 |
+| [enablePercentEncoding](#enablepercentencoding) | false |[3035182](https://me.sap.com/notes/3035182) |  Receiver | ※ | ※	| SP016 |
+| [http.nonProxyHosts](#httpnonproxyhosts) | (null) | [2580993](https://me.sap.com/notes/2580993) | Receiver | ※ | ※	| SP007 |
+| [httpChunkStream](#httpchunkstream) |false | [2651567](https://me.sap.com/notes/2651567) |  Receiver | ※ | ※	| SP009 |
+| [Oauth20AutorizationServerRequestType](#oauth20autorizationserverrequesttype) | (null) | [2878625](https://me.sap.com/notes/2878625) |  Receiver | ※ | ※	| SP013 |
+| [useJDKSSF](#note-2229837) |  false |[2229837](https://me.sap.com/notes/2229837) | Receiver | SP014 | SP012	| SP002 |
+| [useUTF8CredentialsEncoding](#useutf8credentialsencoding) |false | [2620505](https://me.sap.com/notes/2620505) |  Receiver | SP022 | SP017	| SP010 |
+| [doNotSendDefaultPort](#donotsenddefaultport) | false |  [2897317](https://me.sap.com/notes/2897317) |  |  Receiver | ※ | ※	| SP009 |
+| [overrideHttpMethod](#overridehttpmethod) | (null) | [2498897](https://me.sap.com/notes/2498897) | Receiver | ※ | ※	| SP009 |
+| [ProceedRedirects](#proceedredirects) | true | [2238546](https://me.sap.com/notes/2238546) |  Receiver | SP016 | SP012	| SP000 |
+| [transferCookieOnRedirect](#transfercookieonredirect) | false |  [2461114](https://me.sap.com/notes/2461114) |  Receiver | SP020 | SP015	| SP006 |
+| [skipCustomResultConversion](#skipcustomresultconversion) | false |  [2768991](https://me.sap.com/notes/2768991) |  Receiver | SP009 | SP014	| SP009 |
+| [mergeHTTPResultWithoutWrapper](#skipcustomresultconversion) | false |  [2768991](https://me.sap.com/notes/2768991) |  Receiver | SP009 | SP014	| SP009 |
+| [setAppErrorOnCustomMessage](#setapperroroncustommessage) | false |  [2913362](https://me.sap.com/notes/2913362) |  Receiver | ※ |  ※	| SP013 |
+| [faultInterface](#setapperroroncustommessage) | (null) |  [2913362](https://me.sap.com/notes/2913362) |  Receiver | ※ | ※	| SP013 |
+| [faultInterfaceNS](#setapperroroncustommessage) | (null) |  [2913362](https://me.sap.com/notes/2913362) |  Receiver | ※ | ※	| SP013 |
+| [useResponseErrorMessage](#2223623) | false |  [2223623](https://me.sap.com/notes/2223623) |  Receiver | SP016 | SP011	| SP000 |
+| convertToXML11 | false | [2378808](https://me.sap.com/notes/2378808)  |  Sender/Receiver | SP016 | SP011	| SP007 |
+| [setIgnoredElements](#setignoredelements) | (null) |  [2465948](https://me.sap.com/notes/2465948)  |  Sender/Receiver | SP017 | SP012 | SP007 |
+| [setIgnoreEmptyArrayValues](#setignoreemptyarrayvalues) | false |  [2670521](https://me.sap.com/notes/2670521)  |  Sender/Receiver | SP022 | SP017	| SP010 |
+| [setEscapeForwardSlashAlways](#setescapeforwardslashalways) | true |  [3266051](https://me.sap.com/notes/3266051) |  Sender/Receiver | ※ | ※	| SP023 |
+| [escapeNonXML10Symbols](#xml-11) | false | [2419064](https://me.sap.com/notes/2419064) |  Sender/Receiver | SP016 | SP011	| SP006 |
+| [escapeSequence](#xml-11) | (empty) | [2419064](https://me.sap.com/notes/2419064) |  Receiver | SP016 | SP011	| SP006 |
+| [escapeRestricted](#xml-11) | false | [2419064](https://me.sap.com/notes/2419064) |  Sender/Receiver | SP016 | SP011	| SP006 |
+| [setRequestXIDynamicHeaders](#setrequestxidynamicheaders) | false |  [2403987](https://me.sap.com/notes/2403987) |  Sender/Receiver | SP017 | SP012	| SP004 |
+| [includeDTDsInOutput](#includedtdsinoutput) | false |  [3011571](https://me.sap.com/notes/3011571) |  Sender/Receiver | ※ | ※	| SP016 |
+| usedOAuthHTTPLib | (null) | [3102383](https://me.sap.com/notes/3102383) |  Receiver | ※ | ※	| SP021 |
+| [encodeMessageResultValue](#note-3271437) | false  | [3271437](https://me.sap.com/notes/3271437) |  Sender | ※ | ※	| SP022 |
+| [readXMLWithConfiguredEncoding](#3287133) | false |  [3287133](https://me.sap.com/notes/3287133)  |  Sender | ※ | ※	| SP024 |
+| [addXMLDeclaration](#note-3063543) | false | [3063543](https://me.sap.com/notes/3063543) |  Sender/Receiver | ※ | ※	| SP016 |
+| [setStandaloneNo](#note-3063543) | false | [3063543](https://me.sap.com/notes/3063543) |  Sender/Receiver | ※ | ※	| SP016 |
 
 
 # setAppErrorOnCustomMessage
