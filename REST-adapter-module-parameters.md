@@ -48,6 +48,8 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [readXMLWithConfiguredEncoding](#3287133) | false |  [3287133](https://me.sap.com/notes/3287133)  |  Sender | ※ | ※	| SP024 |
 | [addXMLDeclaration](#note-3063543) | false | [3063543](https://me.sap.com/notes/3063543) |  Sender/Receiver | ※ | ※	| SP016 |
 | [setStandaloneNo](#note-3063543) | false | [3063543](https://me.sap.com/notes/3063543) |  Sender/Receiver | ※ | ※	| SP016 |
+| [multipartEnforced](#note-3429871) | false | [3429871](https://me.sap.com/notes/3429871) |  Receiver | ※ | ※	| SP025 |
+| [multipartEnforcedContentDisposition](#note-3429871) | (empty) | [3429871](https://me.sap.com/notes/3429871) |  Receiver | ※ | ※	| SP025 |
 
 
 # setAppErrorOnCustomMessage
@@ -678,3 +680,17 @@ For REST sender channels with poll in the module chain:
 - Module: *CallSapAdapter*
 - Parameter: *EncodeURL*
 - Value: *false*
+
+# Note 3429871
+## Symptom
+You use SAP Process Orchestration (PO) and REST Receiver channel. You configure the channel as selecting Support Attachments with type multipart/form-data. You would like to serialize in multipart/form-data the message payload without having any attachments.
+
+## Reason and Prerequisites
+Feature enhancement
+
+## Solution
+After that, it will be possible to configure the following channel module parameter for module key rest (sap.com/com.sap.aii.adapter.rest.app/RESTAdapterBean).
+
+- *multipartEnforced* : *true* this parameter will force to REST adapter to encode the content of the request as multipart/form-data although it has no attachments
+- *multipartEnforcedContentDisposition*: *form-data;name="\<any_required_name\>"* this parameter will overwrite the name with the provided value
+
