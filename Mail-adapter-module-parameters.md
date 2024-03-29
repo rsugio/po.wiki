@@ -6,90 +6,13 @@ _N.B. Минимальная версия SP указана ниже для ка
 
 | Parameter | Default | Note | Direction | NW 7.31 | NW 7.40 | NW 7.50 |
 | --- | --- | --- | --- | --- | --- | --- | 
-| IMail.EnableDuplicateHandling | false | ? | ? | ? | ?	| ? |
-| IMail.DisableChannelOnDuplicate | false | ? | ? | ? | ?	| ? |
-| IMail.DefaultDuplicateThreshold | -1 | ? | ? | ? | ?	| ? |
-| Mail.MailSubject | (null) | ? | ? | ? | ?	| ? |
-| Mail.MailFrom | (null) | ? | ? | ? | ?	| ? |
-| Mail.MailTo | (null) | ? | ? | ? | ?	| ? |
-| Mail.MailCc | (null) | ? | ? | ? | ?	| ? |
-| Mail.MailBcc | (null) | ? | ? | ? | ?	| ? |
-| Mail.UseMailPackage | false | ? | ? | ? | ?	| ? |
-| Mail.KeepAttachments | false | ? | ? | ? | ?	| ? |
-| Mail.ForceMultipart | false | ? | ? | ? | ?	| ? |
-| isMessageSecurity | false | ? | ? | ? | ?	| ? |
-| noScheduler | false | ? | ? | ? | ?	| ? |
 | [Mail.MultupartAttachment](#note-2325512) | false | [2325512](https://me.sap.com/notes/2325512/E)  | Sender | SP020 | SP015	| SP007 |
-| Mail.Log | 0 | ? | ? | ? | ?	| ? |
-| dcTransport | false | ? | ? | ? | ?	| ? |
-| IMail.FetchLimit | 2147483647 | ? | ? | ? | ?	| ? |
-| IMail.TargetURL | (null) | Sender | ? | ? | ?	| ? |
-| IMail.User | (null) | Sender | ? | ? | ?	| ? |
-| IMail.Password | (null) | Sender | ? | ? | ?	| ? |
-| IMail.Authentication | (null) | Sender | ? | ? | ?	| ? |
-| IMail.OAuthentication | false | Sender | ? | ? | ?	| ? |
-| IMail.ClientId | (null) | Sender | ? | ? | ?	| ? |
-| IMail.TenantId | (null) | Sender | ? | ? | ?	| ? |
-| IMail.ClientSecret | (null) | Sender | ? | ? | ?	| ? |
-| IMail.OAuthUser | (null) | Sender | ? | ? | ?	| ? |
-| Mail.ProxyHost | (null) | Sender/Receiver | ? | ? | ?	| ? |
-| Mail.ProxyPort | (null) | Sender/Receiver | ? | ? | ?	| ? |
-| Mail.ProxyUser | (null) | Sender/Receiver | ? | ? | ?	| ? |
-| Mail.ProxyPassword | (null) | Sender/Receiver | ? | ? | ?	| ? |
-| Mail.ContentEncoding | (null)  | Sender | ? | ? | ?	| ? |
-| Mail.ContentEncoding | base64  | Receiver | ? | ? | ?	| ? |
-| enableDynConfigSender | false | Sender | ? | ? | ?	| ? |
-| dc.nameLength | -1 | Sender | ? | ? | ?	| ? |
-| dc.multipleEntries | false | Sender | ? | ? | ?	| ? |
-| XI.QueueName | (null) | Sender/Receiver | ? | ? | ?	| ? |
-| IMail.CheckInterval | 5 | Sender | ? | ? | ?	| ? |
-| IMail.CheckIntervalUnit | 60000 | Sender | ? | ? | ?	| ? |
-| IMail.DeleteMessages | false | Sender | ? | ? | ?	| ? |
-| IMail.DeletedFolder | (null) | Sender | ? | ? | ?	| ? |
-| IMail.ResponseFolder | (null) | Sender | ? | ? | ?	| ? |
-| IMail.ReturnReport | false | Sender | ? | ? | ?	| ? |
-| IMail.AssumeXMLContent | false | Sender | ? | ? | ?	| ? |
-| IMail.DuplicateMessageIdDetection | default | Sender | ? | ? | ?	| ? |
-| IMail.PersistDuration | 30 | Sender | ? | ? | ?	| ? |
-| IMail.RetryAttempts | 3 | Sender | ? | ? | ?	| ? |
-| IMail.ErrorFolder | 3 | Sender | ? | ? | ?	| ? |
-| IMail.DeleteErrorMails | false | Sender | ? | ? | ?	| ? |
-| IMail.displayMessageId | false | Sender | ? | ? | ?	| ? |
-| XI.SetContentTransferEncoding | (null) | Sender | ? | ? | ?	| ? |
-| XI.ProcessInlineImageAsAttachment | false | Sender | ? | ? | ?	| ? |
-| [IMail.refreshToken](#note-3169585) | (null) | Sender | [3169585](https://me.sap.com/notes/3169585/E) | ※ | ※	| SP020 |
-| XI.XMLEncoding | (null) | Sender | ? | ? | ?	| ? |
-| XI.TransferEncoding | (null) | Sender | ? | ? | ?	| ? |
-| XI.Encoding | (null) | Sender | ? | ? | ?	| ? |
-| XI.AcceptEncoding | (null) | Sender | ? | ? | ?	| ? |
-| XI.SOAPVersion | 1 | Sender/Receiver | ? | ? | ?	| ? |
-| XI.SendMode | mpxi | Sender | ? | ? | ?	| ? |
-| XI.ProxyHost | (null) | Sender | ? | ? | ?	| ? |
-| XI.ProxyPort | (null) | Sender | ? | ? | ?	| ? |
-| XI.ProxyUser | (null) | Sender | ? | ? | ?	| ? |
-| XI.ProxyPassword | (null) | Sender | ? | ? | ?	| ? |
-| XI.TargetURL | (null) | Sender | ? | ? | ?	| ? |
-| XI.User | (null) | Sender | ? | ? | ?	| ? |
-| XI.Password | (null) | Sender | ? | ? | ?	| ? |
-| XI.Client | (null) | Sender | ? | ? | ?	| ? |
-| XI.Language | (null) | Sender | ? | ? | ?	| ? |
-| OMail.TargetURL | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.User | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.Password | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.Authentication | (null) | Receiver | ? | ? | ?	| ? |
-| sendDSN | false | Receiver | ? | ? | ?	| ? |
-| OMail.AddContentDisposition | true | Receiver | ? | ? | ?	| ? |
-| MIME.AddVersion | true | Receiver | ? | ? | ?	| ? |
-| enableDynConfigReceiver| false | Receiver | ? | ? | ?	| ? |
-| OMail.ClientId | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.TenantId | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.ClientSecret | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.OAuthUser | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.ProxyHost | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.ProxyPort | (null) | Receiver | ? | ? | ?	| ? |
-| OMail.ProxyUser | (null) | Receiver | ? | ? | ?	| ? |
-| useProxy | (null) | Receiver | ? | ? | ?	| ? |
-| useProxyAuth| false | Receiver | ? | ? | ?	| ? |
+| [XI.SetContentTransferEncoding](#note-3238045) | (null) | [3238045](https://me.sap.com/notes/3238045/E) | Sender | ※ | ※	| SP021 |
+| XI.ProcessInlineImageAsAttachment | false | ? | Sender | ? | ?	| ? |
+| [IMail.refreshToken](#note-3169585) | (null) | [3169585](https://me.sap.com/notes/3169585/E) | Sender | ※ | ※	| SP020 |
+| [IMail.useTokenProxy](#note-3363528)	 | false | [3363528](#note-3363528) | Sender | ※ | ※	| SP026 |
+| [IMail.tokenProxyHost](#note-3363528)	| (null) | [3363528](#note-3363528) | Sender | ※ | ※	| SP026 |
+| [IMail.tokenProxyPort](#note-3363528)		| (null) | [3363528](#note-3363528) | Sender | ※ | ※	| SP026 |
 
 
 # Note 2325512
@@ -118,3 +41,45 @@ The Mail sender adapter should be configured to use OAuth token in the multi ser
 
 ##  Solution
 The issue is fixed through code changes. Please apply the patch as present in this note. Addionally a new "Additional Parameter" (as shown in the attached screenshot) is added for the mail sender channel with the name as _IMail.refreshToken_ and the value of refresh token should be stored with this parameter in the mail sender channel (make sure to add the value of token in double quotes, for eg: if the value of refresh token as displayed on browser is 0.ALSKDHLAKSYOQEW.....alsdll, then in channel add following value "0.ALSKDHLAKSYOQEW.....alsdll").
+
+
+# Note 3238045
+## Symptom
+Mails that are having special characters or that are base64 encoded in O365, are not processed correctly by mail adapter when they are picked using OAuth authentication. Mails with special characters gets modified and some of the characters get missed from the XML which is sent for further processing. Mails which are base64 encoded fails with IndexOutOfBounds Exception.
+
+## Reason and Prerequisites
+Try to process a mail through mail sender adapter using OAuth authentication. The mail should not contain any attachment and should have charset as gb2312. The mail should be base64 encoded.
+
+## Solution
+The issue is resolved through code changes. To solve the issue please add a parameter with the name as *XI.SetContentTransferEncoding* and value as *binary* in the Additional Parameter in the Advanced tab.
+
+
+# Note 3363528
+## Symptom
+Existing proxy in Mail Adapter sender was supported only during mail processing, and not during token generation. This proxy was available from SP28 onwards. We are now downporting these changes, along with some enhancements.
+
+## Reason and Prerequisites
+Applicable only on Mail Adapter Sender side when used with OAuth.
+
+## Solution
+
+Through this enhancement, proxy is now available from SP26 onwards including proxy support during both token generation and mail processing.
+
+Please note that for token generation only http proxy is supported, and for mail processing only socks proxy (which supports proxy authentication as well) is supported.
+
+To configure proxy, please set the following advanced parameters in your channel:
+
+| Parameter Name |	Parameter Value |	Proxy scenario |	Proxy Type	 | Comment |
+| --- | --- | --- | --- | --- | 
+| IMail.UseProxy |	true/false | 	mail processing |	SOCKS |	Configured via additional parameters in SP26, SP27; To be configured via UI fields from SP28 onwards |
+| IMail.ProxyHost |	ip of the proxy server	 | mail processing |	SOCKS |	Configured via additional parameters in SP26, SP27; To be configured via UI fields from SP28 onwards |
+| IMail.ProxyPort |	port of the proxy server	 | mail processing |	SOCKS |	Configured via additional parameters in SP26, SP27; To be configured via UI fields from SP28 onwards |
+| IMail.UseProxyAuth |	true/false (proxy authentication)	 | mail processing |	SOCKS |	Configured via additional parameters in SP26, SP27; To be configured via UI fields from SP28 onwards |
+| IMail.ProxyUser |	username (proxy authentication)	 | mail processing |	SOCKS |	Configured via additional parameters in SP26, SP27; To be configured via UI fields from SP28 onwards |
+| IMail.ProxyPassword |	password (proxy authentication)	 | mail processing |	SOCKS |	Configured via additional parameters in SP26, SP27; To be configured via UI fields from SP28 onwards |
+| IMail.useTokenProxy |	true/false | 	token generation |	HTTP |	Configured via additional parameters in all SPs |
+| IMail.tokenProxyHost |	ip of the proxy server | 	token generation |	HTTP |	Configured via additional parameters in all SPs |
+| IMail.tokenProxyPort |	port of the proxy server | 	token generation |	HTTP |	Configured via additional parameters in all SPs |
+
+Please refer to the attachment below for a sample configuration of a scenario where proxy is configured for both mail processing and token generation.
+
