@@ -5,7 +5,7 @@
 | AF_Modules/AddSOAPHeaderBean | Add custom header fields in SOAPHeader section for SOAP calls | ✔️ | - | ? | [SAP Blog](https://blogs.sap.com/2013/11/22/addsoapheaderbean-module/) |
 | AF_Modules/CloneMessageBean | Use CloneMessageBean to replace a currently processed message with a duplicate (clone) message. Use this module together with SendAckBean in your Async-Sync bridge when the sender requests a system acknowledgement. | ✔️ | - | [SAP Help](https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/e3/6bc38b786644028ef027fa95ba5da4/content.htm?no_cache=true) | [SAP Blogs](https://community.sap.com/t5/technology-blogs-by-members/bridges-construction-site-3-3-sap-pi-bridges-quot-exotic-quot-and/ba-p/13113635) |
 | AF_Modules/DynamicConfigurationBean | You use this module to edit the message header for adapter-specific message attributes. You can add attributes to the header or delete attributes from the header. | ✔️ | - | [SAP Help](https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/45/da2239feb22e98e10000000a155369/content.htm?no_cache=true) | ? |
-| AF_Modules/FormDataBean | Encapsulate main payload into multipart/form-data envelop | ✔️ | - | ? | [SAP Community](https://community.sap.com/t5/technology-blogs-by-members/rest-form-submission-with-dynamic-name-and-filename-attributes/ba-p/13440275) |
+| AF_Modules/FormDataBean | Encapsulate main payload into multipart/form-data envelop | ✔️ | - | [SAP Note 2520753](#Note-2520753) | [SAP Community](https://community.sap.com/t5/technology-blogs-by-members/rest-form-submission-with-dynamic-name-and-filename-attributes/ba-p/13440275) |
 | AF_Modules/GetPayloadValueBean | Use GetPayloadValueBean to extract values from the message and store them temporally in the module context. You can use this module in combination with PutPayloadValueBean. | ✔️ | - | [SAP Help](https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/d7/d0ee447cfe43d6b44fbe7845781a14/content.htm?no_cache=true) | ? |
 | AF_Modules/PutPayloadValueBean  | Use PutPayloadValueBean to enrich the message with values from a module context. You can use this module in combination with GetPayloadValueBean to enrich a response message with information from the request. Normally you use GetPayloadValueBean to extract values from a message, then execute an adapter module (example, synchronous SOAP call) and finally use PutPayloadValueBean to enrich the response with stored values. | ✔️ | - | [SAP Help](https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/03/f9286f7b284928b1c41025d4ba1cf4/content.htm?no_cache=true) | ? |
 | AF_Modules/RemovePayloadValueBean | Use RemovePayloadValueBean to remove some nodes from the message. You can use this bean in combination with GetPayloadValueBean and PutPayloadValueBean. First you can read some nodes into a module context then you can remove these nodes from the message before sending the message out by an adapter's module. Then you can enrich the response message with previously stored nodes. | ✔️ | - | [SAP Help](https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/09/14324ca86f4fa8b0ccbd4e5aaa7139/content.htm?no_cache=true) | ? |
@@ -104,3 +104,55 @@ The following conversions between the XI Acknowledgement type and the ALEAUD sta
 - 52, 53 -> Application OK
 - 51 -> Application Error
 - other codes -> System Error Transient
+
+
+# Note 2520753 
+## Symptom
+
+REST adapter require multipart/form-data requests with additional key-value pairs for several scenarios.
+
+## Reason and Prerequisites
+The upper adapters construct such requests by serializing the XI message and its attachment to the desired format.
+
+## Solution
+With this SAP Note new Adapter Framework modules that allow data attachments to be added to XI message based on fixed or dynamic configurations are introduced.
+
+To use this module, you have to do the following configuration of your channel:
+
+### Module Name
+*AF_Modules/FormDataBean*
+	
+### Module Parameters
+
+The following parameters are used for this module:
+
+	key.<ID>                       - the name for the Content-Disposition attribute
+	value.<ID>                    - the data body for the attachment
+	location.<ID>                - (optional) you can choose from two predefined values:
+ 		"fixed" (default value) - it will get the "value.anyValue" parameter value and use it as it is.
+ 		"headers" - it will get the "value.anyValue" parameter value and use it to match a Dynamic Header.
+		The value of the matched Dynamic Header will be used as data body for the attachment.
+		The required format for "value.anyValue" is: namespace#headerName
+
+	contentType.<ID>          - (optional) value of Content-Type attribute header
+	contentEncoding.<ID>   - (optional) value of Content-Transfer-Encoding attribute header
+
+\<ID\> could be any word or number by your choice.
+
+ 
+
+### Usage Example
+
+Module parameters
+
+- key.0 = anyString
+- value.0 = AttributeBody
+- location.0 = fixed
+
+
+### Result
+
+	--SAP_xxx_END
+	content-disposition: form-data; name="anyString"
+	AttributeBody
+	--SAP_xxx_END--
