@@ -50,6 +50,7 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [setStandaloneNo](#note-3063543) | false | [3063543](https://me.sap.com/notes/3063543) |  Sender/Receiver | ※ | ※	| SP016 |
 | [multipartEnforced](#note-3429871) | false | [3429871](https://me.sap.com/notes/3429871) |  Receiver | ※ | ※	| SP025 |
 | [multipartEnforcedContentDisposition](#note-3429871) | (empty) | [3429871](https://me.sap.com/notes/3429871) |  Receiver | ※ | ※	| SP025 |
+| [useDefaultCharsetForCustomHandling](#note-3455674) | false | [3455674](https://me.sap.com/notes/3455674) |  Receiver | ※ | ※	| SP0?? |
 
 
 # setAppErrorOnCustomMessage
@@ -693,4 +694,16 @@ After that, it will be possible to configure the following channel module parame
 
 - *multipartEnforced* : *true* this parameter will force to REST adapter to encode the content of the request as multipart/form-data although it has no attachments
 - *multipartEnforcedContentDisposition*: *form-data;name="\<any_required_name\>"* this parameter will overwrite the name with the provided value
+
+# Note 3455674
+## Symptom
+You use SAP Process Orchestration (PO) and REST Receiver channel. You configure the channel Error Handling (e.g. HTTP Status Code does not match 200) and configure the message content to use an element of the response (e.g. _{http_result}_). You observe that some non-latin characters are corrupted in the response.
+
+## Reason and Prerequisites
+In case of error response from Partner and if there is no charset encoding in the response, the charset was set to _ISO-8859-1_ by default. After that, before the message was put in the messaging system, the content was formatted with UTF-8 and that causes the non-latin characters to become unreadable.
+
+## Solution
+After that, it will be possible to configure the following channel module parameter for module key rest (sap.com/com.sap.aii.adapter.rest.app/RESTAdapterBean).
+
+- *useDefaultCharsetForCustomHandling*: *true*. This parameter will prevent the characters to become unreadable.
 
