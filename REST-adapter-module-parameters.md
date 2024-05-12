@@ -51,6 +51,9 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [multipartEnforced](#note-3429871) | false | [3429871](https://me.sap.com/notes/3429871) |  Receiver | ※ | ※	| SP025 |
 | [multipartEnforcedContentDisposition](#note-3429871) | (empty) | [3429871](https://me.sap.com/notes/3429871) |  Receiver | ※ | ※	| SP025 |
 | [useDefaultCharsetForCustomHandling](#note-3455674) | false | [3455674](https://me.sap.com/notes/3455674) |  Receiver | ※ | ※	| SP0?? |
+| [setIgnoreNamespaces](#note-3458194) | true | [3458194](https://me.sap.com/notes/3458194) |  Sender | ※ | ※	| SP027 |
+| [errorFormat](#note-3450346) | XML | [3450346](https://me.sap.com/notes/3450346) |  Sender | ※ | ※	| SP026 |
+| [omitXMLDeclaration](#note-3450834) | false | [3450834](https://me.sap.com/notes/3450834) |  Receiver | ※ | ※	| SP024 |
 
 
 # setAppErrorOnCustomMessage
@@ -706,4 +709,59 @@ In case of error response from Partner and if there is no charset encoding in th
 After that, it will be possible to configure the following channel module parameter for module key rest (sap.com/com.sap.aii.adapter.rest.app/RESTAdapterBean).
 
 - *useDefaultCharsetForCustomHandling*: *true*. This parameter will prevent the characters to become unreadable.
+
+# Note 3458194
+## Symptom
+You use SAP Process Orchestration (PO) and REST adapter configured with conversion from JSON to XML. If there is a "." (dot) in the key (e.g. **employee.address**), the converted value in XML contains only the last part of the initial value (in this example address).
+
+## Reason and Prerequisites
+Program error
+
+## Solution
+After that add the following module parameter for module key rest:
+
+Parameter name: *setIgnoreNamespaces*
+
+Parameter value: *false* (default: *true*)
+
+This setting will keep the whole key name after conversion.
+
+# Note 3450346
+## Symptom
+You are using REST Sender channel and you already have applied SAP Note 2990782. You notice that in case on an asynchronous scenario, the error format is not as expected.
+
+
+## Reason and Prerequisites
+The REST Sender channel takes into account the conversion options configured in the channel to determine the error format for errors such as HTTP 401, 403, 500. However, the error format may not be as expected for asynchronous scenarios.
+
+
+## Solution
+With this SAP Note, we introduce the option to specify whether XML or JSON format should be used in case of an error.
+
+To select the preferred error handling format, you can specify the following parameters of the 'rest' module in the module configuration tab of the REST Sender channel:
+
+- Parameter name: *errorFormat*
+- Parameter value: *XML* (default) or *JSON*
+
+# Note 3450834
+## Symptom
+Your using REST Receiver channel in XML format. You notice that an XML declaration such as 
+
+	<?xml version="1.0" encoding="UTF-8" standalone="yes"?> 
+
+is added to the payload by default.
+
+
+## Reason and Prerequisites
+A well-formated XML document begins with an XML declaration. However, some customer scenarios may require the XML declaration to be omitted.
+
+
+## Solution
+With this SAP Note a new functionality of the REST Receiver channel to omit the XML declaration has been introduced.
+
+To omit adding the XML declaration to the XML message, you can specify the following parameters of the 'rest' module in the module configuration tab of the REST Receiver channel:
+
+Parameter name: *omitXMLDeclaration*
+
+Parameter value: *true* (default: *false*)
 
