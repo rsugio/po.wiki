@@ -13,6 +13,8 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [IMail.useTokenProxy](#note-3363528)	 | false | [3363528](#note-3363528) | Sender | ※ | ※	| SP026 |
 | [IMail.tokenProxyHost](#note-3363528)	| (null) | [3363528](#note-3363528) | Sender | ※ | ※	| SP026 |
 | [IMail.tokenProxyPort](#note-3363528)		| (null) | [3363528](#note-3363528) | Sender | ※ | ※	| SP026 |
+| [IMail.useGraphAPI](#note-3451616)		| false | [3451616](#note-3451616) | Receiver | ※ | ※	| SP028 |
+
 
 
 # Note 2325512
@@ -83,3 +85,19 @@ To configure proxy, please set the following advanced parameters in your channel
 
 Please refer to the attachment below for a sample configuration of a scenario where proxy is configured for both mail processing and token generation.
 
+# Note 3451616
+## Symptom
+When OAuth is used in the mail adapter for authentication by configuring smtp server with port 587, there is a connection failure and hence causes hinderance in further processing.It gives errors like :
+
+_Failed to call the endpoint ; nested exception caused by: javax.mail.AuthenticationFailedException_ 
+
+and others.
+
+## Reason and Prerequisites
+The issue occurs when OAuth authentication is enabled with smtp port 587. The issue was happening because of some limitations in javax mail API. And since javax mail API is depricated and out of support, the issues couldn't be fixed and hence a new API that is the Graph API is now implemented to eliminate the issues.
+
+## Solution
+
+The issue is fixed through code changes. The option to use javax mail API or Microsoft Graph API is available at the channel level.
+
+To use Graph API, the parameter *IMail.useGraphAPI* should be set to *true* under Additional Parameters tab to indicate to the channel to use Microsoft Graph API for connecting and processing the mails. By default the value of the parameter is *false* and hence javax mail API will be used. The refresh token has to generated again after setting the parameter to *true* and by changing the scope in the refresh token url to https://graph.microsoft.com/.default
