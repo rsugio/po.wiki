@@ -49,6 +49,9 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [archiveXMLContent](#note-3199519) | false | [3199519](https://me.sap.com/notes/3199519/E) | Sender | SP005 | SP022 |
 | [preferredKeyType](#note-3397655)  | ssh-rsa | [3397655](https://me.sap.com/notes/3397655/E) | Sender | ※ | SP028 |
 | [fingerprintHash](#note-3397655)  | SHA256 | [3397655](https://me.sap.com/notes/3397655/E) | Sender | ※ | SP028 |
+| resolveDirPath  | true | --- | Sender/Receiver | ? | ? |
+| enableMoveOnArchive  | false | --- | Sender | ? | ? |
+| performDirectoryCheck  | false | --- | Sender | ? | ? |
 
 
 # Note 2666925
