@@ -54,6 +54,11 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [setIgnoreNamespaces](#note-3458194) | true | [3458194](https://me.sap.com/notes/3458194) |  Sender | ※ | ※	| SP027 |
 | [errorFormat](#note-3450346) | XML | [3450346](https://me.sap.com/notes/3450346) |  Sender | ※ | ※	| SP026 |
 | [omitXMLDeclaration](#note-3450834) | false | [3450834](https://me.sap.com/notes/3450834) |  Receiver | ※ | ※	| SP024 |
+| [binaryContent](#binaryContent) | false | [3043400](https://me.sap.com/notes/3043400) | Sender | ※ | ※	| SP019 |
+| [deleteIncTokenOnRestart](#deleteIncTokenOnRestart) | true | [2736760](https://me.sap.com/notes/2736760) | Sender | SP020 | SP015	| SP013 |
+| incrementIDMapPersist | 172800000 (in ms) | - | Sender | ? | ?	| ? |
+| OAuth2.0TokenExpiresIn | null | - | Sender | ? | ?	| ? |
+
 
 
 # setAppErrorOnCustomMessage
@@ -765,3 +770,36 @@ Parameter name: *omitXMLDeclaration*
 
 Parameter value: *true* (default: *false*)
 
+# binaryContent
+## Symptom
+You are using REST Poller channel and you would like to receivebinary data as zip, PDF or image, but only XML and JSON Data Formats are available.
+
+## Reason and Prerequisites
+The Binary Data Format suits best the requirements of your scenario.
+
+## Solution
+With this SAP Note, a new functionality of the REST Poller channel to use Binary Data Format has been introduced.
+
+To activate the use of Binary Data Format, you need to add following parameters of the 'rest' module in the module configuration tab of the REST Poller channel:
+
+- Parameter name: *binaryContent*
+- Parameter value: *true* (default is *false*)
+
+With upper configuration the received HTTP body is used as it is, without any conversions, to construct a XI message main payload.
+
+# deleteIncTokenOnRestart
+## Symptom
+
+You use REST Poller channel and have configure Incremental Requests. The default behavior of the REST Poller channel after restart is to use incrementalToken initial value and not the one saved before restart.
+
+## Reason and Prerequisites
+There could be scenarios that the upper behavior is not wanted as the partner server relies the last provided incrementalToken value to be used for message selection and providing the initial value could lead to data inconsistencies.
+
+## Solution
+
+With this SAP Note a new module property is introduced:
+
+- Property Name: *deleteIncTokenOnRestart*
+- Property Value: *false* (default: *true*)
+
+If this property is set to *false* the *incrementalToken* value would not be deleted after restart of the channel and will be used for the next call.
