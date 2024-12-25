@@ -13,6 +13,6 @@ Additionally some dynamic list of variables:
 
 ## Parameters which affect variable parsing or behaviour
 
-- **skipCustomResultConversion** -- if JSON response format is selected and parameter is true then {http_result} will be original response (JSON) and not XML
-- **mergeHTTPResultWithoutWrapper** -- if JSON response format is selected and parameter is true then {http_result} will be inserted without root tag
-- **useDefaultCharsetForCustomHandling** -- if true the final result will be re-interpreted (from UTF-8) as ISO-8859-1 charset string otherwise UTF-8 charset will be used. Note that *{http_result}* original charset will be taken from channel response charset setting
+- [skipCustomResultConversion](/rsugio/po/wiki/REST-adapter-module-parameters#skipcustomresultconversion) -- if JSON response format is selected and parameter is true then {http_result} will be original response (JSON) and not XML
+- [mergeHTTPResultWithoutWrapper](/rsugio/po/wiki/REST-adapter-module-parameters#skipcustomresultconversion) -- if JSON response format is selected and parameter is true then {http_result} will be inserted without root tag
+- [useDefaultCharsetForCustomHandling](/rsugio/po/wiki/REST-adapter-module-parameters#note-3455674) -- if true the final result will be re-interpreted (from UTF-8) as ISO-8859-1 charset string otherwise UTF-8 charset will be used. Note that *{http_result}* original charset will be taken from channel response charset setting
