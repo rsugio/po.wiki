@@ -1,3 +1,5 @@
+Information below is actual for NW 7.50 SP31
+
 ## Available variables
 
 - **{http_result}** -- response body without any modifications. However if JSON response format is used then result is XML merged
