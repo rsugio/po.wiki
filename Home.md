@@ -14,4 +14,4 @@
 
 ## Extra info
 
-- [REST Receiver adapter variable substituion](./REST-adapter-variables)
+- [REST Receiver adapter variable substituion](/rsugio/po/wiki/REST-adapter-variable-substitution)
