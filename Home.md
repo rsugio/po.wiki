@@ -1,6 +1,8 @@
 # Russian SAP integration user group
 ## Process Orchestration
 
+- [Standard Adapter Modules](https://github.com/rsugio/po/wiki/Standard-Adapter-modules)
+
 ## Adapter module parameters (Java)
 
 - [File / FTP adapter](./FILE-FTP-adapter-module-parameters)
