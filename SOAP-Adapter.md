@@ -1,3 +1,4 @@
+
 _N.B. Данные параметры адаптера доступны и корректно работают в зависимости от версии, SP и PL компонент системы. Просьба не ругать авторов, если ваша версия компонент ниже требуемого_
 
 _N.B. Минимальная версия SP указана ниже для каждой версии NetWeaver. Отражён минимальный SP, который содержит указанную функциональность. Функциональность может быть доступна только начиная с определённого PL в рамках указанной или последующих SP. Детали применимости -- см. релевантные ноты_
@@ -28,12 +29,14 @@ _N.B. Минимальная версия SP указана ниже для ка
 | XMBWS.Encoding | (null) | - |  Receiver | ? | ? | ? |
 | XMBWS.AcceptEncoding | (null) | - |  Receiver | ? | ? | ? |
 | XMBWS.SOAPVersion | 1 | - |  Receiver | ? | ? | ? |
-| [trimWhiteSpaces](#note-2770796) | false | [2770796](https://me.sap.com/notes/2770796/E) |  Sender | - | - | SP010 |
+| [trimWhiteSpaces](#note-2770796) | false | [2770796](https://me.sap.com/notes/2770796/E) |  Sender | ※ | ※ | SP010 |
 | [certLookupMode](#note-888421) | 2 | [888421](https://me.sap.com/notes/888421/E) |  Receiver | SP000 | SP000 | SP000 |
 | [trustStore](#note-1588148) | TrustedCAs | [1588148](https://me.sap.com/notes/1588148/E) |  Receiver | SP003 | SP000 | SP000 |
 | replaceTrustedCerts | false | - |  Receiver | ? | ? | ? |
 | [useSAPHttpClient](#note-3171052) | (null) | [3171052](https://me.sap.com/notes/3171052/E) |  Receiver | - | - | SP025 |
 | [TraceHTTP](#note-1904944) | (null) | [1904944](https://me.sap.com/notes/1904944/E) |  Receiver | SP009 | SP004 | SP000 |
+| [removeNotUsedNamespacesInSynchResponse](#note-2561187) | false | [2561187](https://me.sap.com/notes/2561187/E) |  Sender | ※ | ※ | SP008 |
+| [hostVerification](#note-2713439) | false |  [2713439](https://me.sap.com/notes/2713439/E) |  Receiver | ※ | ※ | SP005 |
 
 
 
@@ -506,3 +509,64 @@ The default severity is **headers**, it is also applicable in case the parameter
  - Directly in the trace files on files system - for every channel there is a separate file with name: `PI_HTTP.<Party>.<Component>.<Channel>.#.trc`
 
 HTTP_AAE adapter implementation: see note 2157425.
+
+# Note 2561187 
+
+## Symptom
+
+You are using a SOAP adapter at receiver side to process SOAP requests synchronously and observe that a set of SOAP / XML related namespace definitions are added to the root tag of the XML payload in the SOAP response.
+
+These namespace definitions are not required by the payload and might cause issue when the message is sent to system, which does not support namespaces.
+
+
+## Reason and Prerequisites
+
+Advance Development.
+
+Send a synchronous SOAP request to target at receiver side of SOAP adapter processing.
+
+All the namespaces of the SOAP envelope element are added to the root element of the XML payload, including: 
+
+	xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/"
+	xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+## Solution
+
+A new option is introduced for the SOAP adapter that allows removing the not required namespace definition from the message root XML tag, when created by a SOAP sender channel.
+
+In order to switch on the new option, go to *SAP NetWeaver Administration -> Java System Properties -> Application Tab* and filter for application name **com.sap.aii.adapter.soap.app** and set value **true** to the property **removeNotUsedNamespacesInSynchResponse**.
+
+# Note 2713439 
+
+## Symptom
+
+During SSL Handshake/Channel Ping, the connection with the Target (HTTPS with PROXY) fails with the following error(s):
+
+	Could not open connection to the URL https://<hostname>:<port>/********************
+	ssl_debug: Sending alert: Alert Fatal: bad certificate
+	ssl_debug: Shutting down SSL Layer
+	ssl_debug: SSLException while handshaking: Peer Certifcate rejected by ChainVerifier
+	Communication over HTTPS/PROXY. Handshake error; Additional info com.sap.aii.af.sdk.xi.net.TraceWriter@*****
+	[EXCEPTION]
+	iaik.security.ssl.SSLCertificateException: Peer certificate rejected by ChainVerifier
+
+## Reason and Prerequisites
+
+Bug fix.
+
+Instead of the hostName, IP Address is used. Host Verification mode apparently set to **false** even though **hostVerification = true** in the SOAP Receiver Channel (module configuration).
+
+	Sending v3 client_hello message to <IP Address>
+
+where IP address is used instead of hostName. PI SOAP Receiver Channel with the Target configured to support SSL and the Proxy i.e. Target URL with HTTPS schema and Configure Proxy.
+
+Set **hostVerification** to **true** for the module bean **sap.com/com.sap.aii.af.soapadapter/XISOAPAdapterBean**
+
+## Solution
+
+Code changes have been made in the receiver side processing for the Target Host Connectivity.
+
+Set **hostVerification** to **true** for **sap.com/com.sap.aii.af.soapadapter/XISOAPAdapterBean** module bean and restart the channel for the changes to reflect.
+
