@@ -2,6 +2,8 @@
 ## Process Orchestration
 
 - [Standard Adapter Modules](https://github.com/rsugio/po/wiki/Standard-Adapter-modules)
+- [XI Adapter Service](https://github.com/rsugio/po/wiki/XI-Adapter-Service-(com.sap.aii.adapter.xi.svc))
+
 
 ## Adapter module parameters (Java)
 
