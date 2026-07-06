@@ -50,7 +50,7 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [setStandaloneNo](#note-3063543) | false | [3063543](https://me.sap.com/notes/3063543) |  Sender/Receiver | ※ | ※	| SP016 |
 | [multipartEnforced](#note-3429871) | false | [3429871](https://me.sap.com/notes/3429871) |  Receiver | ※ | ※	| SP025 |
 | [multipartEnforcedContentDisposition](#note-3429871) | (empty) | [3429871](https://me.sap.com/notes/3429871) |  Receiver | ※ | ※	| SP025 |
-| [useDefaultCharsetForCustomHandling](#note-3455674) | false | [3455674](https://me.sap.com/notes/3455674) |  Receiver | ※ | ※	| SP0?? |
+| [useDefaultCharsetForCustomHandling](#note-3455674) | false | [3455674](https://me.sap.com/notes/3455674) |  Receiver | ※ | ※	| SP028 |
 | [setIgnoreNamespaces](#note-3458194) | true | [3458194](https://me.sap.com/notes/3458194) |  Sender | ※ | ※	| SP027 |
 | [errorFormat](#note-3450346) | XML | [3450346](https://me.sap.com/notes/3450346) |  Sender | ※ | ※	| SP026 |
 | [omitXMLDeclaration](#note-3450834) | false | [3450834](https://me.sap.com/notes/3450834) |  Receiver | ※ | ※	| SP024 |
