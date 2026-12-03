@@ -10,6 +10,7 @@ _N.B. Минимальная версия SP указана ниже для ка
 | rfcadapter.server.testmode.substitute | Advanced mode | false | - | Sender | ? | ?	| ? |
 | rfcadapter.client.testmode.substitute | Advanced mode | false | - | Receiver | ? | ?	| ? |
 | rfcadapter.client.extendedDump | Advanced mode | false | - | Receiver | ? | ?	| ? |
+| BAPICommitWait | Advanced mode | false | - | Receiver | ? | ?	| ? |
 
 # syncTimeout
 
@@ -24,3 +25,18 @@ At the beginning of a synchronous RFC call the RFC Adapter (sender channel) buil
 From NW PI 7.2 onwards, you can also configure a channel based timeout. This value (also in milliseconds) can be entered in the Sender RFC channel's *Advanced* Tab. The value entered here preempts the value entered in the NetWeaver Administrator. This value can also be supplied as a module parameter to the RFC Adapter's module, RfcAfBean with the name *syncTimeout*.
 
 If a similar error messages is shown for a receiver channel the timeout setting is done in the inbound XI-Adapter of the Adapter Engine and not via the above described setting in the RFC-Adapter. The value of *xiadapter.inbound.timeout.default* from J2EE Service 'SAP XI Adapter: XI' is used in this case. Note 791379 will explain this in detail.
+
+# BAPICommitWait 
+
+Activate WAIT Parameters for BAPI_TRANSACTION_COMMIT
+
+By default the BAPI_TRANSACTION_COMMIT function module confirms changes to the database asynchronously by calling the RFC Adapter. You can change this behavior by activating a WAIT parameter for the BAPI_TRANSACTION_COMMIT function module. This way you ensure that changes to the database are confirmed with the database before the BAPI_TRANSACTION_COMMIT control is returned.
+
+To activate the WAIT parameter, choose Advanced Mode, activate Commit Control for Individual BAPI Calls,and add the following name value pair to the table:
+
+
+    Name: BAPICommitWait
+    Value: true
+
+
+The RFC Adapter sets the WAIT input parameter for BAPI_TRANSACTION_COMMIT to true. This way the control element is first returned when COMMIT WORK has been executed completely.
