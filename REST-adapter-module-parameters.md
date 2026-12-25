@@ -58,7 +58,9 @@ _N.B. Минимальная версия SP указана ниже для ка
 | [deleteIncTokenOnRestart](#deleteIncTokenOnRestart) | true | [2736760](https://me.sap.com/notes/2736760) | Sender | SP020 | SP015	| SP013 |
 | incrementIDMapPersist | 172800000 (in ms) | - | Sender | ? | ?	| ? |
 | OAuth2.0TokenExpiresIn | null | - | Sender | ? | ?	| ? |
-
+| syncTimeout | 1200000 (in ms) | [SAP Help](https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/d9/8b5380972c403385c39295c66c2c85/content.htm?no_cache=true) | Sender | ? | ? | ? |
+| disableCaching | false | - | Sender | ? | ? | ? |
+| ignoreDuplicate | false | - | Sender | ? | ? | ? |
 
 
 # setAppErrorOnCustomMessage
